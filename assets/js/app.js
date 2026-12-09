@@ -74,10 +74,11 @@
     var announce = st.announcement ? '<div class="announce">' + window.GH.esc(st.announcement) + '</div>' : '';
     return announce
       + '<header class="site"><div class="header-in">'
-      + '<a class="logo" href="index.html">' + logo + '</a>'
+      + '<div class="h-brand"><a class="logo" href="index.html">' + logo + '</a>'
+      + '<div class="h-auth">' + auth + '</div></div>'
       + '<nav class="main">' + NAV.map(function(n){return '<a href="'+n[0]+'">'+n[1]+'</a>';}).join("") + '</nav>'
       + '<form class="header-search" action="campaigns.html" method="get"><input name="q" type="search" placeholder="Search campaigns and charities" aria-label="Search"><button type="submit">Search</button></form>'
-      + '<div class="header-actions">' + auth + '<a class="btn small cta-start" href="start-fundraising.html">Start fundraising</a></div>'
+      + '<div class="h-cta"><a class="btn small cta-start" href="start-fundraising.html">Start fundraising</a></div>'
       + '</div></header>';
   }
   function footer(){
