@@ -1,15 +1,37 @@
-/* GiveHope shared app logic: state (localStorage), header/footer, helpers. */
+/* GiveHope shared app logic: state (localStorage), header/footer, helpers, admin-driven customization. */
 (function(){
-  var KEY = "givehope_state_v3";
+  var KEY = "givehope_state_v4";
+  /* Colour theme presets (applied through the same CSS variables as style.css).
+     White-on-brand contrast: blue #0b5cad = 6.67:1, teal #0e7c86 = 4.95:1,
+     emerald #14714c = 6.01:1, crimson #b3261e = 6.54:1 — all pass WCAG AA (>= 4.5:1). */
+  var THEMES = {
+    blue:    {brand:"#0b5cad", dark:"#0a4d8c", deep:"#102a43", soft:"#e8f1f8", ring:"rgba(11,92,173,.28)",  onDark:"#c3d4e6"},
+    teal:    {brand:"#0e7c86", dark:"#0a5e66", deep:"#0b2e33", soft:"#e6f4f6", ring:"rgba(14,124,134,.28)", onDark:"#c2dee2"},
+    emerald: {brand:"#14714c", dark:"#0e5a3c", deep:"#0b2e21", soft:"#e7f4ec", ring:"rgba(20,113,76,.28)",  onDark:"#c4e2d2"},
+    crimson: {brand:"#b3261e", dark:"#8f1d17", deep:"#3d0a08", soft:"#fdecec", ring:"rgba(179,38,30,.28)", onDark:"#efc9c5"}
+  };
+  function seedCopy(){ return JSON.parse(JSON.stringify(window.GH_SEED)); }
   function load(){
-    try{ var raw = localStorage.getItem(KEY); if(raw){ var s = JSON.parse(raw); if(s && s.campaigns) return s; } }catch(e){}
-    var seed = JSON.parse(JSON.stringify(window.GH_SEED));
+    var seed = seedCopy();
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){
+        var s = JSON.parse(raw);
+        if(s && s.campaigns){
+          /* Merge stored settings over the seed defaults so states saved by
+             older versions gain any new customization keys instead of breaking. */
+          s.settings = Object.assign({}, seed.settings, s.settings || {});
+          return s;
+        }
+      }
+    }catch(e){}
     seed.session = null;
     localStorage.setItem(KEY, JSON.stringify(seed));
     return seed;
   }
   window.GH = {
     state: load(),
+    THEMES: THEMES,
     save: function(){ localStorage.setItem(KEY, JSON.stringify(window.GH.state)); },
     money: function(n){ return "$" + Number(n||0).toLocaleString("en-US"); },
     pct: function(c){ return Math.min(100, Math.round((c.raised/c.goal)*100)); },
@@ -17,28 +39,61 @@
     param: function(k){ return new URLSearchParams(location.search).get(k); },
     campaign: function(id){ return window.GH.state.campaigns.find(function(c){return c.id===id;}); },
     charity: function(id){ return window.GH.state.charities.find(function(c){return c.id===id;}); },
-    totalRaised: function(){ return window.GH.state.campaigns.reduce(function(a,c){return a+c.raised;},0); }
+    totalRaised: function(){ return window.GH.state.campaigns.reduce(function(a,c){return a+c.raised;},0); },
+    settings: function(){ return window.GH.state.settings || {}; },
+    applyTheme: function(){
+      var t = THEMES[(window.GH.state.settings || {}).theme] || THEMES.blue;
+      var r = document.documentElement.style;
+      r.setProperty("--brand", t.brand);
+      r.setProperty("--brand-dark", t.dark);
+      r.setProperty("--brand-deep", t.deep);
+      r.setProperty("--brand-soft", t.soft);
+      r.setProperty("--focus", t.dark);
+      r.setProperty("--focus-ring", t.ring);
+      r.setProperty("--on-dark-soft", t.onDark);
+    }
   };
+  window.GH.applyTheme();
+  /* Split a site name into {first, rest} on the first space for the two-tone logo:
+     first word renders in the normal logo colour, the rest in the accent span.
+     A single-word name renders plain. */
+  function nameParts(name){
+    name = String(name == null ? "" : name).trim() || "GiveHope";
+    var i = name.indexOf(" ");
+    if(i < 0) return {first:name, rest:""};
+    return {first:name.slice(0, i + 1), rest:name.slice(i + 1)};
+  }
   var NAV = [["index.html","Home"],["campaigns.html","Campaigns"],["charities.html","Charities"],["events.html","Events"],["news.html","News"],["about.html","About"],["help.html","Help"]];
   function header(){
-    var s = window.GH.state, user = s.session ? s.users.find(function(u){return u.email===s.session;}) : null;
+    var s = window.GH.state, st = s.settings || {}, user = s.session ? s.users.find(function(u){return u.email===s.session;}) : null;
     var auth = user
       ? '<a href="' + (user.role==="admin" ? "my-pages.html" : "my-pages.html") + '">My Pages</a><a href="#" id="gh-logout">Log out (' + window.GH.esc(user.name.split(" ")[0]) + ')</a>'
       : '<a href="login.html">Log in</a><a href="signup.html">Sign up</a>';
-    return '<header class="site"><div class="header-in">'
-      + '<a class="logo" href="index.html">Give<span>Hope</span></a>'
+    var np = nameParts(st.siteName);
+    var logo = window.GH.esc(np.first) + (np.rest ? '<span>' + window.GH.esc(np.rest) + '</span>' : '');
+    var announce = st.announcement ? '<div class="announce">' + window.GH.esc(st.announcement) + '</div>' : '';
+    return announce
+      + '<header class="site"><div class="header-in">'
+      + '<a class="logo" href="index.html">' + logo + '</a>'
       + '<nav class="main">' + NAV.map(function(n){return '<a href="'+n[0]+'">'+n[1]+'</a>';}).join("") + '</nav>'
       + '<form class="header-search" action="campaigns.html" method="get"><input name="q" type="search" placeholder="Search campaigns and charities" aria-label="Search"><button type="submit">Search</button></form>'
-      + '<div class="header-actions">' + auth + '<a class="btn small" href="start-fundraising.html">Start fundraising</a></div>'
+      + '<div class="header-actions">' + auth + '<a class="btn small cta-start" href="start-fundraising.html">Start fundraising</a></div>'
       + '</div></header>';
   }
   function footer(){
+    var st = window.GH.state.settings || {};
+    var np = nameParts(st.siteName);
+    var logo = window.GH.esc(np.first) + (np.rest ? '<span style="color:#8ec3ee">' + window.GH.esc(np.rest) + '</span>' : '');
+    var para = st.footerText
+      ? window.GH.esc(st.footerText)
+      : window.GH.esc(st.siteName || "GiveHope") + ' helps people raise money for the causes they care about — and helps charities reach new supporters. All amounts in US Dollars (USD).';
+    var support = st.email ? '<p style="margin-top:8px">Support: <a href="mailto:' + window.GH.esc(st.email) + '">' + window.GH.esc(st.email) + '</a></p>' : '';
     return '<footer class="site"><div class="wrap"><div class="foot-grid">'
-      + '<div><a class="logo" href="index.html" style="color:#fff">Give<span style="color:#8ec3ee">Hope</span></a><p style="margin-top:10px">GiveHope helps people raise money for the causes they care about — and helps charities reach new supporters. All amounts in US Dollars (USD).</p></div>'
+      + '<div><a class="logo" href="index.html" style="color:#fff">' + logo + '</a><p style="margin-top:10px">' + para + '</p>' + support + '</div>'
       + '<div><h4>Fundraising</h4><ul><li><a href="start-fundraising.html">Start fundraising</a></li><li><a href="campaigns.html">Discover campaigns</a></li><li><a href="fees.html">Fees explained</a></li><li><a href="events.html">Events</a></li></ul></div>'
       + '<div><h4>Organisations</h4><ul><li><a href="for-charities.html">For charities</a></li><li><a href="for-businesses.html">For businesses</a></li><li><a href="charities.html">Charity directory</a></li><li><a href="team.html">Our team</a></li></ul></div>'
       + '<div><h4>Support</h4><ul><li><a href="help.html">Help centre</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact us</a></li><li><a href="about.html">About us</a></li></ul></div>'
-      + '</div><div class="foot-base"><span>© 2026 GiveHope. A demonstration website — no real payments are processed.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Main currency: USD ($)</span></div></div></footer>';
+      + '</div><div class="foot-base"><span>© 2026 ' + window.GH.esc(st.siteName || "GiveHope") + '. A demonstration website — no real payments are processed.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Main currency: USD ($)</span></div></div></footer>';
   }
   window.GH.card = function(c){
     var ch = window.GH.charity(c.charityId);

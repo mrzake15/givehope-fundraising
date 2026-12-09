@@ -64,7 +64,7 @@ window.GH_SEED = {
     {id:"w2", email:"sara@example.com", campaignId:"c3", amount:1200, status:"approved", date:"2026-11-28"}
   ],
   bookings: [], comments: [], inquiries: [], subscribers: ["reader@example.com"],
-  settings: {siteName:"GiveHope", currency:"USD", feePercent:5, email:"support@givehope.example", stripeKey:"", paypalId:""},
+  settings: {siteName:"GiveHope", tagline:"Fundraising that brings people together", currency:"USD", feePercent:5, email:"support@givehope.example", stripeKey:"", paypalId:"", heroTitle:"Fundraising that brings people together", heroText:"Start a page for a charity or a cause close to your heart, share it with friends, and watch the support roll in — every dollar tracked, every donor thanked.", announcement:"", footerText:"", theme:"blue", showCharities:true, showEvents:true, showGifts:true, showNews:true},
   campaignFaqs: [
     {campaignId:"c1", q:"How will my donation be used?", a:"Every dollar goes to the surgical team and hospital costs for Ayan's heart operation. Receipts are shared in the Updates section."},
     {campaignId:"c1", q:"What happens if the goal is exceeded?", a:"Any extra amount stays with Little Hearts Foundation for the next child's surgery waiting list."},
