@@ -198,3 +198,42 @@ a.btn, a.btn:visited, .btn{color:#fff}
 .cta-start{color:#fff!important}
 /* ---- announcement bar (rendered above the header when set in admin) ---- */
 .announce{background:var(--brand-deep);color:#fff;text-align:center;padding:8px 16px;font-size:.9rem;font-weight:600}
+/* ---- skeleton loading screen (static markup first in <body>; app.js fades it
+   out once the page is ready; the CSS failsafe animation below removes it
+   visually at ~4s even if JavaScript never runs) ---- */
+.gh-skel{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow:hidden;padding:0 20px;transition:opacity .3s ease;animation:gh-skel-failsafe .6s ease 4s forwards}
+.gh-skel.gh-skel-hide{opacity:0;pointer-events:none}
+@keyframes gh-skel-failsafe{to{opacity:0;visibility:hidden}}
+.gh-sk{background:linear-gradient(100deg,var(--soft) 40%,var(--brand-soft) 50%,var(--soft) 60%);background-size:200% 100%;animation:gh-shimmer 1.2s linear infinite;border-radius:10px}
+@keyframes gh-shimmer{from{background-position:120% 0}to{background-position:-80% 0}}
+.gh-skel-in{max-width:1180px;margin:0 auto;padding:14px 0 40px}
+.gh-skel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.gh-skel-logo{width:110px;height:28px;border-radius:8px;flex:none}
+.gh-skel-pill{width:300px;max-width:45%;height:40px;border-radius:999px}
+.gh-skel-hero{height:180px;border-radius:var(--radius)}
+.gh-skel-lines{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.gh-skel-line{height:14px}
+.gh-skel-line.short{width:55%}
+.gh-skel-line.title{width:40%;height:22px}
+.gh-skel-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.gh-skel-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.gh-skel-img{height:130px}
+.gh-skel-btn{width:110px;height:36px;border-radius:999px;margin-top:4px}
+/* admin variant: left rail + content rows */
+.gh-skel-admin-in{display:flex;gap:24px;max-width:1180px;margin:0 auto;padding:20px 0 40px}
+.gh-skel-rail{width:220px;flex:none;display:flex;flex-direction:column;gap:14px}
+.gh-skel-navline{height:16px;width:80%}
+.gh-skel-main{flex:1;min-width:0}
+.gh-skel-row{height:44px;margin-top:12px;border-radius:8px}
+@media (max-width:700px){
+  .gh-skel-head{flex-wrap:wrap}
+  .gh-skel-pill{width:100%;max-width:100%}
+  .gh-skel-hero{height:130px}
+  .gh-skel-cards{grid-template-columns:1fr}
+  .gh-skel-rail{width:110px}
+  .gh-skel-navline{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .gh-sk{animation:none}
+  .gh-skel{transition:none}
+}
