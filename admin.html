@@ -54,13 +54,33 @@
     <section class="admin-sec" id="sec-subscribers"><h2 class="sec">Email subscribers</h2><p class="sub">Newsletter subscribers from the homepage form.</p><div class="tablebox"><table id="t-subs"></table></div></section>
     <section class="admin-sec" id="sec-gifts"><h2 class="sec">Donation gifts</h2><p class="sub">Gift catalogue offered at checkout.</p><div class="tablebox"><table id="t-gifts"></table></div></section>
     <section class="admin-sec" id="sec-faqs"><h2 class="sec">FAQs</h2><p class="sub">Questions shown on the public FAQ and Help pages.</p><div class="tablebox"><table id="t-faqs"></table></div></section>
-    <section class="admin-sec" id="sec-settings"><h2 class="sec">Settings</h2><p class="sub">Site settings and payment gateways. Main currency is fixed to USD for this site.</p>
-      <div class="form" style="margin:0;max-width:640px"><div id="set-msg"></div>
+    <section class="admin-sec" id="sec-settings"><h2 class="sec">Website Customization</h2><p class="sub">Control how the public website looks and reads — branding, homepage, sections and payments. Changes apply to the live site as soon as you save.</p>
+      <div class="form" style="margin:0;max-width:680px"><div id="set-msg"></div>
       <form id="set-form">
+        <h3 style="margin-bottom:12px">Branding</h3>
         <div class="field"><label for="set-name">Site name</label><input id="set-name"></div>
-        <div class="field"><label>Main currency</label><input value="USD ($)" disabled></div>
-        <div class="field"><label for="set-fee">Platform fee (%)</label><input id="set-fee" type="number" min="0" max="20" step="0.5"></div>
+        <div class="field"><label for="set-tagline">Tagline</label><input id="set-tagline"></div>
+        <div class="field"><label for="set-theme">Colour theme</label><select id="set-theme">
+          <option value="blue">Blue (default)</option>
+          <option value="teal">Teal</option>
+          <option value="emerald">Emerald</option>
+          <option value="crimson">Crimson</option>
+        </select>
+        <p class="note" style="margin-top:6px"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#0b5cad;vertical-align:-2px"></span> Blue &nbsp;<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#0e7c86;vertical-align:-2px"></span> Teal &nbsp;<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#14714c;vertical-align:-2px"></span> Emerald &nbsp;<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#b3261e;vertical-align:-2px"></span> Crimson</p></div>
+        <h3 style="margin:18px 0 12px">Homepage</h3>
+        <div class="field"><label for="set-hero-title">Hero title</label><input id="set-hero-title"></div>
+        <div class="field"><label for="set-hero-text">Hero text</label><textarea id="set-hero-text" style="min-height:70px"></textarea></div>
+        <div class="field"><label for="set-announce">Announcement bar text (leave empty to hide the bar)</label><input id="set-announce" placeholder="e.g. Double donations this weekend"></div>
+        <div class="field"><label><input type="checkbox" id="set-show-charities"> Show “Featured charities” section</label></div>
+        <div class="field"><label><input type="checkbox" id="set-show-events"> Show “Upcoming events” section</label></div>
+        <div class="field"><label><input type="checkbox" id="set-show-gifts"> Show “Give a gift” section</label></div>
+        <div class="field"><label><input type="checkbox" id="set-show-news"> Show “Latest news” section</label></div>
+        <h3 style="margin:18px 0 12px">General</h3>
         <div class="field"><label for="set-email">Support email</label><input id="set-email" type="email"></div>
+        <div class="field"><label for="set-footer">Footer text (leave empty for the default)</label><textarea id="set-footer" style="min-height:70px"></textarea></div>
+        <div class="field"><label for="set-fee">Platform fee (%)</label><input id="set-fee" type="number" min="0" max="20" step="0.5"></div>
+        <h3 style="margin:18px 0 12px">Payments</h3>
+        <div class="field"><label>Main currency</label><input value="USD ($)" disabled><p class="note" style="margin-top:6px">Main currency is fixed to USD for this site.</p></div>
         <div class="field"><label for="set-stripe">Stripe publishable key</label><input id="set-stripe" placeholder="pk_live_…"></div>
         <div class="field"><label for="set-paypal">PayPal client ID</label><input id="set-paypal" placeholder="PayPal client ID"></div>
         <button class="btn block" type="submit">Save settings</button>
@@ -128,17 +148,28 @@ GH.init = function(){
     document.getElementById("t-faqs").innerHTML = "<tr><th>Question</th><th>Answer</th></tr>" + s.faqs.map(function(f){ return "<tr><td>"+esc(f.q)+"</td><td>"+esc(f.a)+"</td></tr>"; }).join("");
   }
   function renderSettings(){
-    document.getElementById("set-name").value = s.settings.siteName;
-    document.getElementById("set-fee").value = s.settings.feePercent;
-    document.getElementById("set-email").value = s.settings.email;
-    document.getElementById("set-stripe").value = s.settings.stripeKey || "";
-    document.getElementById("set-paypal").value = s.settings.paypalId || "";
+    var st = s.settings;
+    document.getElementById("set-name").value = st.siteName || "";
+    document.getElementById("set-tagline").value = st.tagline || "";
+    document.getElementById("set-theme").value = st.theme || "blue";
+    document.getElementById("set-hero-title").value = st.heroTitle || "";
+    document.getElementById("set-hero-text").value = st.heroText || "";
+    document.getElementById("set-announce").value = st.announcement || "";
+    document.getElementById("set-show-charities").checked = st.showCharities !== false;
+    document.getElementById("set-show-events").checked = st.showEvents !== false;
+    document.getElementById("set-show-gifts").checked = st.showGifts !== false;
+    document.getElementById("set-show-news").checked = st.showNews !== false;
+    document.getElementById("set-email").value = st.email || "";
+    document.getElementById("set-footer").value = st.footerText || "";
+    document.getElementById("set-fee").value = st.feePercent;
+    document.getElementById("set-stripe").value = st.stripeKey || "";
+    document.getElementById("set-paypal").value = st.paypalId || "";
   }
   function renderAll(){ renderDashboard(); renderCampaigns(); renderDonations(); renderWithdrawals(); renderEvents(); renderNews(); renderUsers(); renderMisc(); renderSettings(); }
   renderAll();
   Array.prototype.forEach.call(document.querySelectorAll("#side a[data-sec]"), function(a){ a.addEventListener("click", function(ev){ ev.preventDefault(); Array.prototype.forEach.call(document.querySelectorAll("#side a"), function(x){x.classList.remove("on");}); a.classList.add("on"); Array.prototype.forEach.call(document.querySelectorAll(".admin-sec"), function(x){x.classList.remove("on");}); document.getElementById("sec-"+a.dataset.sec).classList.add("on"); renderAll(); }); });
   document.getElementById("a-logout").addEventListener("click", function(ev){ ev.preventDefault(); s.session = null; GH.save(); location.href = "index.html"; });
-  document.getElementById("set-form").addEventListener("submit", function(ev){ ev.preventDefault(); s.settings.siteName = document.getElementById("set-name").value; s.settings.feePercent = Number(document.getElementById("set-fee").value); s.settings.email = document.getElementById("set-email").value; s.settings.stripeKey = document.getElementById("set-stripe").value; s.settings.paypalId = document.getElementById("set-paypal").value; GH.save(); document.getElementById("set-msg").innerHTML = '<div class="alert ok">Settings saved.</div>'; });
+  document.getElementById("set-form").addEventListener("submit", function(ev){ ev.preventDefault(); var st = s.settings; st.siteName = document.getElementById("set-name").value; st.tagline = document.getElementById("set-tagline").value; st.theme = document.getElementById("set-theme").value; st.heroTitle = document.getElementById("set-hero-title").value; st.heroText = document.getElementById("set-hero-text").value; st.announcement = document.getElementById("set-announce").value; st.showCharities = document.getElementById("set-show-charities").checked; st.showEvents = document.getElementById("set-show-events").checked; st.showGifts = document.getElementById("set-show-gifts").checked; st.showNews = document.getElementById("set-show-news").checked; st.email = document.getElementById("set-email").value; st.footerText = document.getElementById("set-footer").value; st.feePercent = Number(document.getElementById("set-fee").value); st.stripeKey = document.getElementById("set-stripe").value; st.paypalId = document.getElementById("set-paypal").value; GH.save(); if(GH.applyTheme) GH.applyTheme(); document.getElementById("set-msg").innerHTML = '<div class="alert ok">Settings saved — the live site now uses them.</div>'; });
 };
 </script>
 </body>

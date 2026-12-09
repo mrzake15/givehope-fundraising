@@ -12,9 +12,9 @@
 <main>
 
 <section class="hero"><div class="wrap hero-grid">
-<div><h1>Fundraising that brings people together</h1>
-<p>Start a page for a charity or a cause close to your heart, share it with friends, and watch the support roll in — every dollar tracked, every donor thanked.</p>
-<a class="btn" href="start-fundraising.html">Start fundraising</a> <a class="btn ghost" href="campaigns.html">Discover campaigns</a>
+<div><h1 id="hero-title">Fundraising that brings people together</h1>
+<p id="hero-text">Start a page for a charity or a cause close to your heart, share it with friends, and watch the support roll in — every dollar tracked, every donor thanked.</p>
+<a class="btn cta-start" href="start-fundraising.html">Start fundraising</a> <a class="btn ghost" href="campaigns.html">Discover campaigns</a>
 <div class="hero-stats"><div><b id="st-raised">$0</b><span>Raised so far</span></div><div><b id="st-campaigns">0</b><span>Active campaigns</span></div><div><b id="st-supporters">0</b><span>Supporters</span></div></div></div>
 <div><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1000&q=80" alt="Volunteers packing food donations together" loading="lazy"></div>
 </div></section>
@@ -24,10 +24,10 @@
 <div class="step"><div class="n">1</div><h3>Create your page</h3><p>Tell your story, set a goal in USD and add a photo. It takes about five minutes.</p></div>
 <div class="step"><div class="n">2</div><h3>Share with everyone</h3><p>Send your page link to friends, family and followers — every share raises more.</p></div>
 <div class="step"><div class="n">3</div><h3>Receive the funds</h3><p>Donations are paid out securely to the charity or your verified account.</p></div></div></div></section>
-<section class="soft"><div class="wrap"><h2 class="sec">Featured charities</h2><p class="sub">Registered organisations raising on GiveHope.</p><div class="grid c3" id="home-charities"></div><p class="center" style="margin-top:26px"><a class="btn ghost" href="charities.html">Browse all charities</a></p></div></section>
-<section><div class="wrap"><h2 class="sec">Upcoming events</h2><p class="sub">Run, dine and bake for good causes.</p><div class="grid c3" id="home-events"></div></div></section>
-<section class="soft"><div class="wrap"><h2 class="sec">Give a gift that gives back</h2><p class="sub">Choose a gift from the template's gift catalogue — priced in USD.</p><div class="grid c4" id="home-gifts"></div></div></section>
-<section><div class="wrap"><h2 class="sec">Latest news</h2><p class="sub">Stories and reports from the field.</p><div class="grid c3" id="home-news"></div></div></section>
+<section class="soft" id="sec-charities"><div class="wrap"><h2 class="sec">Featured charities</h2><p class="sub">Registered organisations raising on GiveHope.</p><div class="grid c3" id="home-charities"></div><p class="center" style="margin-top:26px"><a class="btn ghost" href="charities.html">Browse all charities</a></p></div></section>
+<section id="sec-events"><div class="wrap"><h2 class="sec">Upcoming events</h2><p class="sub">Run, dine and bake for good causes.</p><div class="grid c3" id="home-events"></div></div></section>
+<section class="soft" id="sec-gifts"><div class="wrap"><h2 class="sec">Give a gift that gives back</h2><p class="sub">Choose a gift from the template's gift catalogue — priced in USD.</p><div class="grid c4" id="home-gifts"></div></div></section>
+<section id="sec-news"><div class="wrap"><h2 class="sec">Latest news</h2><p class="sub">Stories and reports from the field.</p><div class="grid c3" id="home-news"></div></div></section>
 <section class="soft"><div class="wrap"><div class="form" style="max-width:640px"><h2>Stay in the loop</h2><p class="note" style="margin-bottom:14px">One email a month with inspiring campaigns. No spam, ever.</p><div id="sub-msg"></div><form id="sub-form"><div class="field"><label for="sub-email">Email address</label><input id="sub-email" type="email" required placeholder="you@example.com"></div><button class="btn block" type="submit">Subscribe</button></form></div></div></section>
 
 </main>
@@ -36,7 +36,13 @@
 <script src="assets/js/app.js"></script>
 <script>
 GH.init = function(){
-  var s = GH.state;
+  var s = GH.state, st = s.settings || {};
+  if(st.heroTitle) document.getElementById("hero-title").textContent = st.heroTitle;
+  if(st.heroText) document.getElementById("hero-text").textContent = st.heroText;
+  if(st.showCharities === false) document.getElementById("sec-charities").style.display = "none";
+  if(st.showEvents === false) document.getElementById("sec-events").style.display = "none";
+  if(st.showGifts === false) document.getElementById("sec-gifts").style.display = "none";
+  if(st.showNews === false) document.getElementById("sec-news").style.display = "none";
   document.getElementById("st-raised").textContent = GH.money(GH.totalRaised());
   document.getElementById("st-campaigns").textContent = s.campaigns.filter(function(c){return c.status==="active";}).length;
   document.getElementById("st-supporters").textContent = s.campaigns.reduce(function(a,c){return a+c.supporters;},0).toLocaleString();

@@ -24,7 +24,7 @@
 <div class="field"><label for="d-method">Payment method (demo)</label><select id="d-method"><option>Card</option><option>PayPal</option></select></div>
 <p class="note" id="d-summary" style="margin-bottom:14px"></p>
 <button class="btn block" type="submit">Donate now</button>
-<p class="note" style="margin-top:10px">Demo checkout — no real card is charged. A 5% platform fee is included in the summary; the rest goes to the cause.</p>
+<p class="note" style="margin-top:10px">Demo checkout — no real card is charged. A <span id="d-fee-pct">5%</span> platform fee is included in the summary; the rest goes to the cause.</p>
 </form></div></div></section>
 
 </main>
@@ -39,7 +39,9 @@ GH.init = function(){
   document.getElementById("d-amounts").innerHTML = amounts.map(function(a){return '<button type="button" data-a="'+a+'" class="'+(a===25?"on":"")+'">$'+a+'</button>';}).join("");
   var giftSel = document.getElementById("d-gift");
   GH.state.gifts.forEach(function(g){ var o=document.createElement("option"); o.value=g.price; o.textContent=g.name+" — $"+g.price; giftSel.appendChild(o); });
-  function summary(){ var gift = Number(giftSel.value||0), total = amount+gift, fee = Math.round(total*0.05*100)/100; document.getElementById("d-summary").textContent = "Total: $"+total.toFixed(2)+" · platform fee (5%): $"+fee.toFixed(2)+" · goes to the cause: $"+(total-fee).toFixed(2); }
+  var feePct = Number((GH.state.settings || {}).feePercent || 0);
+  document.getElementById("d-fee-pct").textContent = feePct + "%";
+  function summary(){ var gift = Number(giftSel.value||0), total = amount+gift, fee = Math.round(total*feePct)/100; document.getElementById("d-summary").textContent = "Total: $"+total.toFixed(2)+" · platform fee ("+feePct+"%): $"+fee.toFixed(2)+" · goes to the cause: $"+(total-fee).toFixed(2); }
   Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(b){ b.addEventListener("click", function(){ amount = Number(b.dataset.a); document.getElementById("d-custom").value=""; Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(x){x.classList.remove("on");}); b.classList.add("on"); summary(); }); });
   document.getElementById("d-custom").addEventListener("input", function(e){ if(e.target.value){ amount = Number(e.target.value); Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(x){x.classList.remove("on");}); } summary(); });
   giftSel.addEventListener("change", summary); summary();
