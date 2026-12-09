@@ -34,7 +34,7 @@
   }
   function footer(){
     return '<footer class="site"><div class="wrap"><div class="foot-grid">'
-      + '<div><a class="logo" href="index.html" style="color:#fff">Give<span style="color:#c9a6dd">Hope</span></a><p style="margin-top:10px">GiveHope helps people raise money for the causes they care about — and helps charities reach new supporters. All amounts in US Dollars (USD).</p></div>'
+      + '<div><a class="logo" href="index.html" style="color:#fff">Give<span style="color:#8ec3ee">Hope</span></a><p style="margin-top:10px">GiveHope helps people raise money for the causes they care about — and helps charities reach new supporters. All amounts in US Dollars (USD).</p></div>'
       + '<div><h4>Fundraising</h4><ul><li><a href="start-fundraising.html">Start fundraising</a></li><li><a href="campaigns.html">Discover campaigns</a></li><li><a href="fees.html">Fees explained</a></li><li><a href="events.html">Events</a></li></ul></div>'
       + '<div><h4>Organisations</h4><ul><li><a href="for-charities.html">For charities</a></li><li><a href="for-businesses.html">For businesses</a></li><li><a href="charities.html">Charity directory</a></li><li><a href="team.html">Our team</a></li></ul></div>'
       + '<div><h4>Support</h4><ul><li><a href="help.html">Help centre</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact us</a></li><li><a href="about.html">About us</a></li></ul></div>'
