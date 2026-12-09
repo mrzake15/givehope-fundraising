@@ -25,9 +25,19 @@ nav.main a{color:var(--ink);font-weight:600;font-size:.95rem;padding:10px 0}
 .header-search{flex:1;min-width:180px;display:flex}
 .header-search input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line-strong);border-radius:999px 0 0 999px;font-size:1rem}
 .header-search button{border-radius:0 999px 999px 0;border:0;background:var(--brand);color:#fff;padding:0 18px;cursor:pointer;font-weight:700;min-height:44px}
-.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.header-actions a{font-weight:600;color:var(--ink);padding:10px 0}
-.header-actions a.btn{padding:11px 18px}
+/* header structure wrappers: on desktop .h-brand is display:contents so the logo
+   and auth links join the .header-in flex row directly (order rules below keep the
+   exact single-row order: logo, nav, search, auth, CTA); on mobile .h-brand
+   becomes the brand row of the stacked grid (see the max-width:900px block). */
+.h-brand{display:contents}
+.h-auth{display:flex;gap:14px;align-items:center}
+.h-auth a{font-weight:600;color:var(--ink);padding:10px 0;white-space:nowrap}
+.h-cta{display:flex;align-items:center}
+.header-in .logo{order:1}
+.header-in nav.main{order:2}
+.header-in .header-search{order:3}
+.header-in .h-auth{order:4}
+.header-in .h-cta{order:5}
 /* hero */
 .hero{background:linear-gradient(120deg,var(--brand-deep),var(--brand-dark));color:#fff;padding:64px 0}
 .hero h1{font-size:2.6rem;line-height:1.15;max-width:640px}
@@ -128,14 +138,25 @@ footer.site li a{display:inline-block;padding:7px 0}
 /* ---- responsive fixes (audit) ---- */
 @media(max-width:1200px){nav.main{gap:12px}.header-search{min-width:150px}.logo{font-size:1.55rem}}
 @media(max-width:900px){
-  [id]{scroll-margin-top:190px}
-  .header-in{gap:8px 14px;padding:10px 16px}
-  .logo{order:1;font-size:1.45rem}
-  .header-actions{order:2;margin-left:auto}
-  .header-search{order:3;flex:1 1 100%;min-width:0}
-  nav.main{order:4;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  [id]{scroll-margin-top:230px}
+  /* ---- mobile header: clean stacked rows, 12px side padding, 8px gaps ----
+     Row 1 brand (logo left, auth links right) / Row 2 full-width CTA /
+     Row 3 joined search / Row 4 scrollable nav with a right-edge fade.
+     Estimated height: 6 + 44 (brand) + 8 + 48 (CTA) + 8 + 49 (search)
+     + 8 + 46 (nav) = ~217px; scroll-margin-top above clears it. */
+  .header-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "cta" "search" "nav";gap:8px;padding:6px 12px 0}
+  .h-brand{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-area:brand;min-width:0}
+  .header-in .logo{font-size:1.45rem}
+  .h-auth{gap:16px}
+  .h-cta{grid-area:cta}
+  .h-cta .cta-start{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;font-size:1rem}
+  .header-in .header-search{grid-area:search;min-width:0;width:100%}
+  .header-search input{min-height:48px}
+  .header-search button{min-height:48px}
+  .header-in nav.main{grid-area:nav;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
   nav.main::-webkit-scrollbar{display:none}
-  nav.main a{white-space:nowrap;padding:10px 2px}
+  .header-in nav.main a{white-space:nowrap;padding:11px 10px}
+  .header-in nav.main a:first-child{padding-left:0}
   .sidebar{display:block;padding:18px 16px}
   .sidebar #side{display:flex;flex-wrap:wrap;gap:6px}
   .sidebar #side a{margin:0}
@@ -171,7 +192,7 @@ button[data-del]:hover,button[data-rej]:hover,button[data-cdel]:hover{background
 .amounts button:hover:not(.on){border-color:var(--brand);color:var(--brand-dark)}
 nav.main a:hover{color:var(--brand-dark)}
 .card h3 a:hover{color:var(--brand-dark)}
-/* ---- solid CTA text is always white (beats .header-actions a / link colours) ---- */
+/* ---- solid CTA text is always white (beats .h-auth a / link colours) ---- */
 a.btn, a.btn:visited, .btn{color:#fff}
 .btn.ghost, a.btn.ghost{color:var(--brand)}
 .cta-start{color:#fff!important}
