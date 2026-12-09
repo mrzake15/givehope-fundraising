@@ -18,6 +18,6 @@
 <div id="gh-footer"></div>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
-<script>GH.init=function(){ document.getElementById("f-list").innerHTML = GH.state.faqs.map(function(f){return '<div class="faq"><h3>'+GH.esc(f.q)+'</h3><p>'+GH.esc(f.a)+'</p></div>';}).join(""); };</script>
+<script>GH.init=function(){ document.getElementById("f-list").innerHTML = GH.state.faqs.map(function(f){return '<details class="faq"><summary>'+GH.esc(f.q)+'</summary><p>'+GH.esc(f.a)+'</p></details>';}).join(""); };</script>
 </body>
 </html>

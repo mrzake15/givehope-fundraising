@@ -13,7 +13,9 @@
 
 <section><div class="wrap"><div id="thanks"></div><div class="detail">
 <div><img class="main" id="c-img" alt=""><h1 id="c-title" style="margin:18px 0 6px"></h1><p class="note" id="c-meta"></p><h2 style="margin:22px 0 8px">The story</h2><p id="c-story"></p>
-<h2 style="margin:26px 0 8px">Recent donations</h2><div id="c-donors"></div></div>
+<h2 style="margin:26px 0 8px">Recent donations</h2><div id="c-donors"></div>
+<h2 style="margin:26px 0 8px">Updates from the fundraiser</h2><div id="c-updates"></div>
+<h2 style="margin:26px 0 8px">Campaign FAQs</h2><div id="c-faqs"></div></div>
 <aside class="panel"><p class="big" id="c-raised"></p><p class="note" id="c-goal"></p><div class="progress" style="margin:12px 0"><i id="c-bar"></i></div><p class="note" id="c-stats"></p>
 <a class="btn block" id="c-donate" href="#">Donate now</a>
 <a class="btn ghost block" style="margin-top:10px" href="start-fundraising.html">Start your own fundraiser</a>
@@ -43,6 +45,10 @@ GH.init = function(){
   var ds = GH.state.donations.filter(function(d){return d.campaignId===c.id;});
   document.getElementById("c-donors").innerHTML = ds.length ? ds.map(function(d){return '<div class="donor"><span><b>'+GH.esc(d.anon?"Anonymous":d.donor)+'</b>'+(d.msg? '<br><span class="note">"'+GH.esc(d.msg)+'"</span>':'')+'</span><b>'+GH.money(d.amount)+'</b></div>';}).join("") : '<p class="note">Be the first to donate.</p>';
   if(GH.param("thanks")) document.getElementById("thanks").innerHTML = '<div class="alert ok">Thank you! Your donation has been recorded and the totals on this page are already updated.</div>';
+  var ups = (GH.state.campaignUpdates||[]).filter(function(u){return u.campaignId===c.id;});
+  document.getElementById("c-updates").innerHTML = ups.length ? ups.map(function(u){return '<div class="faq"><h3>'+GH.esc(u.title)+' <span class="note">'+GH.esc(u.date)+'</span></h3><p>'+GH.esc(u.body)+'</p></div>';}).join("") : '<p class="note">No updates yet.</p>';
+  var cfs = (GH.state.campaignFaqs||[]).filter(function(f){return f.campaignId===c.id;});
+  document.getElementById("c-faqs").innerHTML = cfs.length ? cfs.map(function(f){return '<details class="faq"><summary>'+GH.esc(f.q)+'</summary><p>'+GH.esc(f.a)+'</p></details>';}).join("") : '<p class="note">No questions yet.</p>';
   document.getElementById("c-related").innerHTML = GH.state.campaigns.filter(function(x){return x.id!==c.id && x.category===c.category;}).concat(GH.state.campaigns.filter(function(x){return x.id!==c.id && x.category!==c.category;})).slice(0,3).map(GH.card).join("");
 };
 </script>
