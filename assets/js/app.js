@@ -1,6 +1,6 @@
 /* GiveHope shared app logic: state (localStorage), header/footer, helpers. */
 (function(){
-  var KEY = "givehope_state_v1";
+  var KEY = "givehope_state_v2";
   function load(){
     try{ var raw = localStorage.getItem(KEY); if(raw){ var s = JSON.parse(raw); if(s && s.campaigns) return s; } }catch(e){}
     var seed = JSON.parse(JSON.stringify(window.GH_SEED));
