@@ -1,6 +1,21 @@
 /* GiveHope shared app logic: state (localStorage), header/footer, helpers, admin-driven customization. */
 (function(){
   var KEY = "givehope_state_v4";
+  /* Skeleton loading screen: the overlay markup is static HTML at the top of
+     every page's <body>. Hide it with a fade once the page is ready (see the
+     DOMContentLoaded handler below), keep it up at least ~500ms so it never
+     flashes for a single frame, and failsafe-hide it at 2.5s even if anything
+     errors. A pure-CSS fallback in style.css also fades it out at ~4s if this
+     script never runs at all. */
+  var SKEL_T0 = Date.now();
+  function hideSkel(){
+    var el = document.getElementById("gh-skel");
+    if(!el || el.classList.contains("gh-skel-hide")) return;
+    el.classList.add("gh-skel-hide");
+    el.style.pointerEvents = "none";
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 350);
+  }
+  setTimeout(hideSkel, 2500);
   /* Colour theme presets (applied through the same CSS variables as style.css).
      White-on-brand contrast: blue #0b5cad = 6.67:1, teal #0e7c86 = 4.95:1,
      emerald #14714c = 6.01:1, crimson #b3261e = 6.54:1 — all pass WCAG AA (>= 4.5:1). */
@@ -114,5 +129,8 @@
     var lo = document.getElementById("gh-logout");
     if(lo) lo.addEventListener("click", function(e){ e.preventDefault(); window.GH.state.session = null; window.GH.save(); location.href = "index.html"; });
     if(window.GH.init) window.GH.init();
+    /* Real content is ready: fade the skeleton out (respecting the ~500ms
+       minimum visible time; the 2.5s failsafe above covers any error path). */
+    setTimeout(hideSkel, Math.max(0, 500 - (Date.now() - SKEL_T0)));
   });
 })();
