@@ -171,3 +171,9 @@ button[data-del]:hover,button[data-rej]:hover,button[data-cdel]:hover{background
 .amounts button:hover:not(.on){border-color:var(--brand);color:var(--brand-dark)}
 nav.main a:hover{color:var(--brand-dark)}
 .card h3 a:hover{color:var(--brand-dark)}
+/* ---- solid CTA text is always white (beats .header-actions a / link colours) ---- */
+a.btn, a.btn:visited, .btn{color:#fff}
+.btn.ghost, a.btn.ghost{color:var(--brand)}
+.cta-start{color:#fff!important}
+/* ---- announcement bar (rendered above the header when set in admin) ---- */
+.announce{background:var(--brand-deep);color:#fff;text-align:center;padding:8px 16px;font-size:.9rem;font-weight:600}
