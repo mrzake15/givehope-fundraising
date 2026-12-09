@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate | GiveHope</title>
+<meta name="description" content="Make a secure donation in US dollars to a GiveHope campaign.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><div class="form" style="max-width:620px">
+<h1>Make a donation</h1><p class="note" id="d-to" style="margin-bottom:18px"></p><div id="d-msg"></div>
+<form id="d-form">
+<div class="field"><label>Choose an amount (USD)</label><div class="amounts" id="d-amounts"></div>
+<input id="d-custom" type="number" min="1" step="1" placeholder="Or enter your own amount in $"></div>
+<div class="field"><label for="d-gift">Add a gift (optional)</label><select id="d-gift"><option value="">No gift</option></select></div>
+<div class="field"><label for="d-name">Your name</label><input id="d-name" required placeholder="e.g. Alex Morgan"></div>
+<div class="field"><label for="d-email">Email</label><input id="d-email" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="d-msgin">Message of support (optional)</label><textarea id="d-msgin" style="min-height:70px"></textarea></div>
+<div class="field"><label><input type="checkbox" id="d-anon"> Donate anonymously (hide my name on the donor wall)</label></div>
+<div class="field"><label for="d-method">Payment method (demo)</label><select id="d-method"><option>Card</option><option>PayPal</option></select></div>
+<p class="note" id="d-summary" style="margin-bottom:14px"></p>
+<button class="btn block" type="submit">Donate now</button>
+<p class="note" style="margin-top:10px">Demo checkout — no real card is charged. A 5% platform fee is included in the summary; the rest goes to the cause.</p>
+</form></div></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  var c = GH.campaign(GH.param("id")) || GH.state.campaigns[0], amount = 25;
+  document.getElementById("d-to").innerHTML = 'You are donating to <b>'+GH.esc(c.title)+'</b> · '+GH.money(c.raised)+' raised of '+GH.money(c.goal);
+  var amounts = [10,25,50,100,250,500];
+  document.getElementById("d-amounts").innerHTML = amounts.map(function(a){return '<button type="button" data-a="'+a+'" class="'+(a===25?"on":"")+'">$'+a+'</button>';}).join("");
+  var giftSel = document.getElementById("d-gift");
+  GH.state.gifts.forEach(function(g){ var o=document.createElement("option"); o.value=g.price; o.textContent=g.name+" — $"+g.price; giftSel.appendChild(o); });
+  function summary(){ var gift = Number(giftSel.value||0), total = amount+gift, fee = Math.round(total*0.05*100)/100; document.getElementById("d-summary").textContent = "Total: $"+total.toFixed(2)+" · platform fee (5%): $"+fee.toFixed(2)+" · goes to the cause: $"+(total-fee).toFixed(2); }
+  Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(b){ b.addEventListener("click", function(){ amount = Number(b.dataset.a); document.getElementById("d-custom").value=""; Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(x){x.classList.remove("on");}); b.classList.add("on"); summary(); }); });
+  document.getElementById("d-custom").addEventListener("input", function(e){ if(e.target.value){ amount = Number(e.target.value); Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(x){x.classList.remove("on");}); } summary(); });
+  giftSel.addEventListener("change", summary); summary();
+  document.getElementById("d-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if(!amount || amount<1){ document.getElementById("d-msg").innerHTML = '<div class="alert err">Please choose or enter an amount of at least $1.</div>'; return; }
+    var gift = Number(giftSel.value||0);
+    GH.state.donations.unshift({id:"d"+Date.now(), campaignId:c.id, donor:document.getElementById("d-name").value.trim(), amount:amount+gift, anon:document.getElementById("d-anon").checked, date:new Date().toISOString().slice(0,10), method:document.getElementById("d-method").value, msg:document.getElementById("d-msgin").value.trim()});
+    c.raised += amount+gift; c.supporters += 1; GH.save();
+    location.href = "campaign.html?id="+c.id+"&thanks=1";
+  });
+};
+</script>
+</body>
+</html>

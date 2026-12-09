@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up | GiveHope</title>
+<meta name="description" content="Create a free GiveHope account and start fundraising today.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+<section><div class="wrap"><div class="form">
+<h1>Create your account</h1><p class="note" style="margin-bottom:18px">Free forever for fundraisers. Your pages and donations stay in sync across the whole site.</p>
+<div id="r-msg"></div>
+<form id="r-form">
+<div class="field"><label for="r-name">Full name</label><input id="r-name" required></div>
+<div class="field"><label for="r-email">Email</label><input id="r-email" type="email" required></div>
+<div class="field"><label for="r-pass">Password</label><input id="r-pass" type="password" required minlength="6"></div>
+<button class="btn block" type="submit">Sign up</button>
+<p class="note" style="margin-top:12px">Already have an account? <a href="login.html">Log in</a>. By signing up you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.</p>
+</form>
+</div></div></section>
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  document.getElementById("r-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var em = document.getElementById("r-email").value.trim().toLowerCase();
+    if(GH.state.users.some(function(u){return u.email.toLowerCase()===em;})){ document.getElementById("r-msg").innerHTML = '<div class="alert err">An account with this email already exists — please log in.</div>'; return; }
+    GH.state.users.push({name:document.getElementById("r-name").value.trim(), email:em, pass:document.getElementById("r-pass").value, role:"user", status:"active", joined:new Date().toISOString().slice(0,10)});
+    GH.state.session = em; GH.save();
+    location.href = "my-pages.html";
+  });
+};
+</script>
+</body>
+</html>

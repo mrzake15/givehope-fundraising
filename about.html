@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About us | GiveHope</title>
+<meta name="description" content="About GiveHope — the fundraising platform that brings people together.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap" style="max-width:860px"><h2 class="sec">About GiveHope</h2>
+<p style="margin-bottom:14px">GiveHope exists for one simple reason: when something matters — a child's operation, a village well, a classroom library — the people who care should be able to help in minutes, not weeks. We provide the pages, the secure checkout and the sharing tools; you bring the cause.</p>
+<p style="margin-bottom:14px">Our platform began life from the InfyFunding fundraising template, whose campaign, event, news, gift and withdrawal features shape how this site works: verified charities, public progress bars, weekly payouts and a transparent 5% platform fee, all in US dollars.</p>
+<div class="statgrid" style="margin-top:24px"><div class="stat"><span class="note">Raised on the platform</span><b id="a-raised">$0</b></div><div class="stat"><span class="note">Live campaigns</span><b id="a-camps">0</b></div><div class="stat"><span class="note">Partner charities</span><b id="a-chars">0</b></div><div class="stat"><span class="note">Events this season</span><b id="a-events">0</b></div></div>
+<h2 class="sec" style="font-size:1.4rem;margin-top:20px">Our promise</h2>
+<p>Every campaign shows exactly how much has been raised against its goal. Every fee is shown before a donor pays. And every charity on the platform is verified before it can receive a payout. Meet <a href="team.html">the team</a> behind the platform, or read our <a href="faqs.html">FAQs</a>.</p>
+</div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>GH.init=function(){ document.getElementById("a-raised").textContent = GH.money(GH.totalRaised()); document.getElementById("a-camps").textContent = GH.state.campaigns.length; document.getElementById("a-chars").textContent = GH.state.charities.length; document.getElementById("a-events").textContent = GH.state.events.length; };</script>
+</body>
+</html>

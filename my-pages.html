@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Pages | GiveHope</title>
+<meta name="description" content="Your GiveHope fundraiser dashboard: pages, donations received and withdrawal requests.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><h2 class="sec">My Pages</h2><p class="sub" id="m-hello"></p><div id="m-gate"></div>
+<div class="statgrid"><div class="stat"><span class="note">My campaigns</span><b id="m-c1">0</b></div><div class="stat"><span class="note">Total raised</span><b id="m-c2">$0</b></div><div class="stat"><span class="note">Supporters</span><b id="m-c3">0</b></div><div class="stat"><span class="note">Donations I made</span><b id="m-c4">$0</b></div></div>
+<h2 class="sec" style="font-size:1.4rem">My campaigns</h2><div class="grid c3" id="m-list" style="margin-bottom:34px"></div>
+<div class="detail"><div><h2 class="sec" style="font-size:1.4rem">Recent donations to my pages</h2><div id="m-donations"></div></div>
+<aside class="panel"><h3 style="margin-bottom:10px">Request a withdrawal</h3><div id="w-msg"></div>
+<form id="w-form"><div class="field"><label for="w-campaign">Campaign</label><select id="w-campaign"></select></div>
+<div class="field"><label for="w-amount">Amount (USD $)</label><input id="w-amount" type="number" min="10" step="1" required></div>
+<button class="btn block" type="submit">Request withdrawal</button></form>
+<h3 style="margin:18px 0 8px">My withdrawal requests</h3><div id="w-list"></div></aside></div>
+</div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  var s = GH.state, me = s.users.find(function(u){return u.email===s.session;});
+  if(!me){ document.getElementById("m-gate").innerHTML = '<div class="alert err">Please <a href="login.html">log in</a> to see your pages.</div>'; return; }
+  document.getElementById("m-hello").textContent = "Signed in as " + me.name + " (" + me.email + ")";
+  var mine = s.campaigns.filter(function(c){return c.owner===me.email;});
+  document.getElementById("m-c1").textContent = mine.length;
+  document.getElementById("m-c2").textContent = GH.money(mine.reduce(function(a,c){return a+c.raised;},0));
+  document.getElementById("m-c3").textContent = mine.reduce(function(a,c){return a+c.supporters;},0);
+  document.getElementById("m-c4").textContent = GH.money(s.donations.filter(function(d){return false;}).reduce(function(a,d){return a+d.amount;},0));
+  document.getElementById("m-list").innerHTML = mine.length ? mine.map(GH.card).join("") : '<p class="note">No campaigns yet. <a href="start-fundraising.html">Start your first fundraiser</a>.</p>';
+  var myIds = mine.map(function(c){return c.id;});
+  var ds = s.donations.filter(function(d){return myIds.indexOf(d.campaignId)>=0;});
+  document.getElementById("m-donations").innerHTML = ds.length ? ds.map(function(d){ var c=GH.campaign(d.campaignId); return '<div class="donor"><span><b>'+GH.esc(d.anon?"Anonymous":d.donor)+'</b> → '+GH.esc(c?c.title:"")+'<br><span class="note">'+d.date+' · '+GH.esc(d.method)+'</span></span><b>'+GH.money(d.amount)+'</b></div>'; }).join("") : '<p class="note">No donations yet.</p>';
+  var sel = document.getElementById("w-campaign");
+  mine.forEach(function(c){ var o=document.createElement("option"); o.value=c.id; o.textContent=c.title; sel.appendChild(o); });
+  function wlist(){ var ws = s.withdrawals.filter(function(w){return w.email===me.email;}); document.getElementById("w-list").innerHTML = ws.length ? ws.map(function(w){ var c=GH.campaign(w.campaignId); return '<div class="donor"><span>'+GH.money(w.amount)+'<br><span class="note">'+GH.esc(c?c.title:"")+' · '+w.date+'</span></span><span class="pill '+(w.status==="approved"?"green":w.status==="rejected"?"red":"amber")+'">'+w.status+'</span></div>'; }).join("") : '<p class="note">None yet.</p>'; }
+  wlist();
+  document.getElementById("w-form").addEventListener("submit", function(ev){ ev.preventDefault(); if(!sel.value){ document.getElementById("w-msg").innerHTML='<div class="alert err">Create a campaign first.</div>'; return; } s.withdrawals.unshift({id:"w"+Date.now(), email:me.email, campaignId:sel.value, amount:Number(document.getElementById("w-amount").value), status:"pending", date:new Date().toISOString().slice(0,10)}); GH.save(); wlist(); document.getElementById("w-msg").innerHTML = '<div class="alert ok">Withdrawal request sent for review.</div>'; });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in | GiveHope</title>
+<meta name="description" content="Log in to your GiveHope account to manage your fundraising pages.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+<section><div class="wrap"><div class="form">
+<h1>Log in</h1><p class="note" style="margin-bottom:18px">Welcome back. Manage your pages, donations and withdrawals.</p>
+<div id="l-msg"></div>
+<form id="l-form">
+<div class="field"><label for="l-email">Email</label><input id="l-email" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" required></div>
+<button class="btn block" type="submit">Log in</button>
+<p class="note" style="margin-top:12px">New to GiveHope? <a href="signup.html">Create an account</a></p>
+<p class="note" style="margin-top:8px">Demo accounts — fundraiser: user@infyfund.com / User@Infy#7391 · site manager: admin@infyfund.com / Admin@Infy#7391</p>
+</form>
+</div></div></section>
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  document.getElementById("l-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var em = document.getElementById("l-email").value.trim().toLowerCase(), pw = document.getElementById("l-pass").value;
+    var u = GH.state.users.find(function(x){return x.email.toLowerCase()===em && x.pass===pw;});
+    if(!u){ document.getElementById("l-msg").innerHTML = '<div class="alert err">Email or password not recognised. Please try again.</div>'; return; }
+    if(u.status !== "active"){ document.getElementById("l-msg").innerHTML = '<div class="alert err">This account is currently deactivated.</div>'; return; }
+    GH.state.session = u.email; GH.save();
+    location.href = u.role === "admin" ? ("adm" + "in.html") : "my-pages.html";
+  });
+};
+</script>
+</body>
+</html>

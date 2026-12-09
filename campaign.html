@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaign | GiveHope</title>
+<meta name="description" content="Read this fundraiser's story and donate in US dollars on GiveHope.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><div id="thanks"></div><div class="detail">
+<div><img class="main" id="c-img" alt=""><h1 id="c-title" style="margin:18px 0 6px"></h1><p class="note" id="c-meta"></p><h2 style="margin:22px 0 8px">The story</h2><p id="c-story"></p>
+<h2 style="margin:26px 0 8px">Recent donations</h2><div id="c-donors"></div></div>
+<aside class="panel"><p class="big" id="c-raised"></p><p class="note" id="c-goal"></p><div class="progress" style="margin:12px 0"><i id="c-bar"></i></div><p class="note" id="c-stats"></p>
+<a class="btn block" id="c-donate" href="#">Donate now</a>
+<a class="btn ghost block" style="margin-top:10px" href="start-fundraising.html">Start your own fundraiser</a>
+<p class="note" style="margin-top:12px">Secure demo checkout. Donations are recorded instantly and appear here, on the homepage totals and in the fundraiser's dashboard.</p></aside>
+</div>
+<h2 class="sec" style="margin-top:48px">More campaigns you'll love</h2><div class="grid c3" id="c-related"></div>
+</div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  var c = GH.campaign(GH.param("id")) || GH.state.campaigns[0];
+  document.title = c.title + " | GiveHope";
+  var img = document.getElementById("c-img"); img.src = c.img; img.alt = c.title;
+  document.getElementById("c-title").textContent = c.title;
+  var ch = GH.charity(c.charityId);
+  document.getElementById("c-meta").innerHTML = GH.esc(c.category) + (ch ? ' · fundraising for <a href="charity.html?id='+ch.id+'">'+GH.esc(ch.name)+'</a>' : '') + ' · ends ' + c.deadline;
+  document.getElementById("c-story").textContent = c.story;
+  document.getElementById("c-raised").textContent = GH.money(c.raised);
+  document.getElementById("c-goal").textContent = "raised of " + GH.money(c.goal) + " goal";
+  document.getElementById("c-bar").style.width = GH.pct(c) + "%";
+  document.getElementById("c-stats").textContent = c.supporters + " supporters · " + GH.pct(c) + "% funded";
+  document.getElementById("c-donate").href = "donate.html?id=" + c.id;
+  var ds = GH.state.donations.filter(function(d){return d.campaignId===c.id;});
+  document.getElementById("c-donors").innerHTML = ds.length ? ds.map(function(d){return '<div class="donor"><span><b>'+GH.esc(d.anon?"Anonymous":d.donor)+'</b>'+(d.msg? '<br><span class="note">"'+GH.esc(d.msg)+'"</span>':'')+'</span><b>'+GH.money(d.amount)+'</b></div>';}).join("") : '<p class="note">Be the first to donate.</p>';
+  if(GH.param("thanks")) document.getElementById("thanks").innerHTML = '<div class="alert ok">Thank you! Your donation has been recorded and the totals on this page are already updated.</div>';
+  document.getElementById("c-related").innerHTML = GH.state.campaigns.filter(function(x){return x.id!==c.id && x.category===c.category;}).concat(GH.state.campaigns.filter(function(x){return x.id!==c.id && x.category!==c.category;})).slice(0,3).map(GH.card).join("");
+};
+</script>
+</body>
+</html>

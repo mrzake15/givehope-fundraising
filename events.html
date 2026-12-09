@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundraising events | GiveHope</title>
+<meta name="description" content="Charity runs, galas and community events. Book your place on GiveHope.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><h2 class="sec">Fundraising events</h2><p class="sub">Join an event and raise money while you take part. Prices in USD.</p><div class="grid c3" id="list"></div></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  document.getElementById("list").innerHTML = GH.state.events.map(function(e){
+    var left = e.seats - e.booked;
+    return '<article class="card"><a href="event.html?id='+e.id+'"><img loading="lazy" alt="'+GH.esc(e.title)+'" src="'+e.img+'"></a><div class="body"><span class="tag">'+GH.esc(e.category)+'</span><h3><a href="event.html?id='+e.id+'">'+GH.esc(e.title)+'</a></h3><p class="note">'+e.date+' · '+GH.esc(e.place)+'</p><div class="progress"><i style="width:'+Math.round(e.booked/e.seats*100)+'%"></i></div><div class="foot"><span>'+left+' places left</span><span>'+(e.price? GH.money(e.price):"Free")+'</span></div><a class="btn block" href="event.html?id='+e.id+'">Book a place</a></div></article>';
+  }).join("");
+};
+</script>
+</body>
+</html>

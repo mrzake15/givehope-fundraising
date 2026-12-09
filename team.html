@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our team | GiveHope</title>
+<meta name="description" content="Meet the GiveHope team.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><h2 class="sec">Meet the team</h2><p class="sub">The people who keep the platform running and the fundraisers supported.</p><div class="grid c4" id="t-list"></div></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>GH.init=function(){ document.getElementById("t-list").innerHTML = GH.state.team.map(function(m){return '<article class="card"><div class="body center"><img class="avatar" style="margin-left:auto;margin-right:auto" loading="lazy" alt="'+GH.esc(m.name)+'" src="'+m.img+'"><h3>'+GH.esc(m.name)+'</h3><p class="note">'+GH.esc(m.role)+'</p></div></article>';}).join(""); };</script>
+</body>
+</html>

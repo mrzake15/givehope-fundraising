@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | GiveHope</title>
+<meta name="description" content="GiveHope administration panel: dashboard, campaigns, donations, withdrawals, events, news, users and settings.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gate" style="max-width:480px;margin:60px auto;padding:0 20px"></div>
+<div class="admin" id="panel" style="display:none">
+  <aside class="sidebar">
+    <a class="logo" href="index.html">Give<span>Hope</span></a>
+    <p class="note" style="color:#b7a6cc;margin:6px 0 16px">Administration</p>
+    <nav id="side">
+      <a href="#" data-sec="dashboard" class="on">Dashboard</a>
+      <a href="#" data-sec="campaigns">Campaigns</a>
+      <a href="#" data-sec="donations">Donations</a>
+      <a href="#" data-sec="withdrawals">Withdrawals</a>
+      <a href="#" data-sec="events">Events &amp; participants</a>
+      <a href="#" data-sec="news">News &amp; comments</a>
+      <a href="#" data-sec="users">Users</a>
+      <a href="#" data-sec="inquiries">Inquiries</a>
+      <a href="#" data-sec="subscribers">Subscribers</a>
+      <a href="#" data-sec="gifts">Donation gifts</a>
+      <a href="#" data-sec="faqs">FAQs</a>
+      <a href="#" data-sec="settings">Settings</a>
+      <a href="index.html">← View public site</a>
+      <a href="#" id="a-logout">Log out</a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <section class="admin-sec on" id="sec-dashboard">
+      <h2 class="sec">Dashboard</h2><p class="sub">Live totals from the same data the public site uses. All amounts in USD.</p>
+      <div class="statgrid">
+        <div class="stat"><span class="note">Total raised</span><b id="ad-raised">$0</b></div>
+        <div class="stat"><span class="note">Donations recorded</span><b id="ad-dcount">0</b></div>
+        <div class="stat"><span class="note">Campaigns</span><b id="ad-ccount">0</b></div>
+        <div class="stat"><span class="note">Registered users</span><b id="ad-ucount">0</b></div>
+      </div>
+      <h3 style="margin-bottom:34px">Raised by category ($)</h3>
+      <div class="bars" id="ad-chart"></div>
+      <h3 style="margin:26px 0 10px">Recent donations</h3>
+      <div class="tablebox"><table id="ad-recent"></table></div>
+    </section>
+    <section class="admin-sec" id="sec-campaigns"><h2 class="sec">Campaigns</h2><p class="sub">Approve, pause or delete campaigns. Changes appear on the public site immediately.</p><div class="tablebox"><table id="t-campaigns"></table></div></section>
+    <section class="admin-sec" id="sec-donations"><h2 class="sec">Donations / Transactions</h2><p class="sub">Every donation made on the public site, newest first.</p><div class="tablebox"><table id="t-donations"></table></div></section>
+    <section class="admin-sec" id="sec-withdrawals"><h2 class="sec">Withdrawal requests</h2><p class="sub">Approve or reject fundraiser withdrawal requests.</p><div class="tablebox"><table id="t-withdrawals"></table></div></section>
+    <section class="admin-sec" id="sec-events"><h2 class="sec">Events &amp; participants</h2><p class="sub">Events and the seat bookings made on the public event pages.</p><div class="tablebox"><table id="t-events"></table></div><h3 style="margin:22px 0 10px">Bookings</h3><div class="tablebox"><table id="t-bookings"></table></div></section>
+    <section class="admin-sec" id="sec-news"><h2 class="sec">News &amp; comments</h2><p class="sub">Published articles and reader comments.</p><div class="tablebox"><table id="t-news"></table></div><h3 style="margin:22px 0 10px">Comments</h3><div class="tablebox"><table id="t-comments"></table></div></section>
+    <section class="admin-sec" id="sec-users"><h2 class="sec">Users</h2><p class="sub">Registered accounts. Deactivated users cannot log in.</p><div class="tablebox"><table id="t-users"></table></div></section>
+    <section class="admin-sec" id="sec-inquiries"><h2 class="sec">Inquiries</h2><p class="sub">Messages sent from the public contact page.</p><div class="tablebox"><table id="t-inquiries"></table></div></section>
+    <section class="admin-sec" id="sec-subscribers"><h2 class="sec">Email subscribers</h2><p class="sub">Newsletter subscribers from the homepage form.</p><div class="tablebox"><table id="t-subs"></table></div></section>
+    <section class="admin-sec" id="sec-gifts"><h2 class="sec">Donation gifts</h2><p class="sub">Gift catalogue offered at checkout.</p><div class="tablebox"><table id="t-gifts"></table></div></section>
+    <section class="admin-sec" id="sec-faqs"><h2 class="sec">FAQs</h2><p class="sub">Questions shown on the public FAQ and Help pages.</p><div class="tablebox"><table id="t-faqs"></table></div></section>
+    <section class="admin-sec" id="sec-settings"><h2 class="sec">Settings</h2><p class="sub">Site settings and payment gateways. Main currency is fixed to USD for this site.</p>
+      <div class="form" style="margin:0;max-width:640px"><div id="set-msg"></div>
+      <form id="set-form">
+        <div class="field"><label for="set-name">Site name</label><input id="set-name"></div>
+        <div class="field"><label>Main currency</label><input value="USD ($)" disabled></div>
+        <div class="field"><label for="set-fee">Platform fee (%)</label><input id="set-fee" type="number" min="0" max="20" step="0.5"></div>
+        <div class="field"><label for="set-email">Support email</label><input id="set-email" type="email"></div>
+        <div class="field"><label for="set-stripe">Stripe publishable key</label><input id="set-stripe" placeholder="pk_live_…"></div>
+        <div class="field"><label for="set-paypal">PayPal client ID</label><input id="set-paypal" placeholder="PayPal client ID"></div>
+        <button class="btn block" type="submit">Save settings</button>
+        <p class="note" style="margin-top:10px">Add real gateway keys here before taking live payments. Demo checkout works without them.</p>
+      </form></div>
+    </section>
+  </main>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  var s = GH.state, me = s.users.find(function(u){return u.email===s.session;});
+  var gate = document.getElementById("gate"), panel = document.getElementById("panel");
+  if(!me || me.role !== "admin"){
+    gate.innerHTML = '<div class="form"><h1>Admin sign in required</h1><p class="note" style="margin:12px 0">This area is for site administrators only. Please sign in with an administrator account first.</p><a class="btn block" href="login.html">Go to log in</a></div>';
+    return;
+  }
+  panel.style.display = "grid";
+  function esc(x){ return GH.esc(x); }
+  function campTitle(id){ var c = GH.campaign(id); return c ? c.title : "(deleted)"; }
+  function renderDashboard(){
+    document.getElementById("ad-raised").textContent = GH.money(GH.totalRaised());
+    document.getElementById("ad-dcount").textContent = s.donations.length;
+    document.getElementById("ad-ccount").textContent = s.campaigns.length;
+    document.getElementById("ad-ucount").textContent = s.users.length;
+    var byCat = {};
+    s.campaigns.forEach(function(c){ byCat[c.category] = (byCat[c.category]||0) + c.raised; });
+    var max = Math.max.apply(null, Object.keys(byCat).map(function(k){return byCat[k];}).concat([1]));
+    document.getElementById("ad-chart").innerHTML = Object.keys(byCat).map(function(k){ return '<div class="bar" style="height:'+Math.max(4, Math.round(byCat[k]/max*100))+'%"><span>$'+byCat[k].toLocaleString()+'<br>'+esc(k)+'</span></div>'; }).join("");
+    document.getElementById("ad-recent").innerHTML = "<tr><th>Donor</th><th>Campaign</th><th>Amount</th><th>Method</th><th>Date</th></tr>" + s.donations.slice(0,8).map(function(d){ return "<tr><td>"+esc(d.anon?"Anonymous":d.donor)+"</td><td>"+esc(campTitle(d.campaignId))+"</td><td>"+GH.money(d.amount)+"</td><td>"+esc(d.method)+"</td><td>"+d.date+"</td></tr>"; }).join("");
+  }
+  function renderCampaigns(){
+    document.getElementById("t-campaigns").innerHTML = "<tr><th>Title</th><th>Category</th><th>Goal</th><th>Raised</th><th>Status</th><th>Actions</th></tr>" + s.campaigns.map(function(c){ return "<tr><td>"+esc(c.title)+"</td><td>"+esc(c.category)+"</td><td>"+GH.money(c.goal)+"</td><td>"+GH.money(c.raised)+"</td><td><span class='pill "+(c.status==="active"?"green":"amber")+"'>"+c.status+"</span></td><td><button class='btn small ghost' data-tog='"+c.id+"'>"+(c.status==="active"?"Pause":"Approve")+"</button> <button class='btn small' data-del='"+c.id+"'>Delete</button></td></tr>"; }).join("");
+    bindCampaignButtons();
+  }
+  function bindCampaignButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tog]"), function(b){ b.addEventListener("click", function(){ var c = GH.campaign(b.dataset.tog); c.status = c.status==="active" ? "paused" : "active"; GH.save(); renderCampaigns(); renderDashboard(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function(b){ b.addEventListener("click", function(){ if(confirm("Delete this campaign?")){ s.campaigns = s.campaigns.filter(function(c){return c.id!==b.dataset.del;}); GH.save(); renderCampaigns(); renderDashboard(); } }); });
+  }
+  function renderDonations(){
+    document.getElementById("t-donations").innerHTML = "<tr><th>Donor</th><th>Campaign</th><th>Amount</th><th>Method</th><th>Date</th></tr>" + (s.donations.map(function(d){ return "<tr><td>"+esc(d.anon?"Anonymous":d.donor)+"</td><td>"+esc(campTitle(d.campaignId))+"</td><td>"+GH.money(d.amount)+"</td><td>"+esc(d.method)+"</td><td>"+d.date+"</td></tr>"; }).join("") || "<tr><td colspan='5'>No donations yet.</td></tr>");
+  }
+  function renderWithdrawals(){
+    document.getElementById("t-withdrawals").innerHTML = "<tr><th>Fundraiser</th><th>Campaign</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr>" + (s.withdrawals.map(function(w){ return "<tr><td>"+esc(w.email)+"</td><td>"+esc(campTitle(w.campaignId))+"</td><td>"+GH.money(w.amount)+"</td><td>"+w.date+"</td><td><span class='pill "+(w.status==="approved"?"green":w.status==="rejected"?"red":"amber")+"'>"+w.status+"</span></td><td>"+(w.status==="pending" ? "<button class='btn small green' data-app='"+w.id+"'>Approve</button> <button class='btn small' data-rej='"+w.id+"'>Reject</button>" : "")+"</td></tr>"; }).join("") || "<tr><td colspan='6'>No requests.</td></tr>");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-app],[data-rej]"), function(b){ b.addEventListener("click", function(){ var w = s.withdrawals.find(function(x){return x.id===(b.dataset.app||b.dataset.rej);}); w.status = b.dataset.app ? "approved" : "rejected"; GH.save(); renderWithdrawals(); }); });
+  }
+  function renderEvents(){
+    document.getElementById("t-events").innerHTML = "<tr><th>Event</th><th>Date</th><th>Price</th><th>Booked</th><th>Seats</th></tr>" + s.events.map(function(e){ return "<tr><td>"+esc(e.title)+"</td><td>"+e.date+"</td><td>"+(e.price?GH.money(e.price):"Free")+"</td><td>"+e.booked+"</td><td>"+e.seats+"</td></tr>"; }).join("");
+    document.getElementById("t-bookings").innerHTML = "<tr><th>Name</th><th>Email</th><th>Event</th><th>Places</th><th>Date</th></tr>" + (s.bookings.map(function(b){ var e = s.events.find(function(x){return x.id===b.eventId;}); return "<tr><td>"+esc(b.name)+"</td><td>"+esc(b.email)+"</td><td>"+esc(e?e.title:"")+"</td><td>"+b.seats+"</td><td>"+b.date+"</td></tr>"; }).join("") || "<tr><td colspan='5'>No bookings yet.</td></tr>");
+  }
+  function renderNews(){
+    document.getElementById("t-news").innerHTML = "<tr><th>Title</th><th>Category</th><th>Author</th><th>Date</th></tr>" + s.news.map(function(n){ return "<tr><td>"+esc(n.title)+"</td><td>"+esc(n.category)+"</td><td>"+esc(n.author)+"</td><td>"+n.date+"</td></tr>"; }).join("");
+    document.getElementById("t-comments").innerHTML = "<tr><th>Name</th><th>Article</th><th>Comment</th><th>Date</th><th></th></tr>" + (s.comments.map(function(c){ var n = s.news.find(function(x){return x.id===c.newsId;}); return "<tr><td>"+esc(c.name)+"</td><td>"+esc(n?n.title:"")+"</td><td>"+esc(c.text)+"</td><td>"+c.date+"</td><td><button class='btn small' data-cdel='"+c.id+"'>Delete</button></td></tr>"; }).join("") || "<tr><td colspan='5'>No comments yet.</td></tr>");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cdel]"), function(b){ b.addEventListener("click", function(){ s.comments = s.comments.filter(function(c){return c.id!==b.dataset.cdel;}); GH.save(); renderNews(); }); });
+  }
+  function renderUsers(){
+    document.getElementById("t-users").innerHTML = "<tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Action</th></tr>" + s.users.map(function(u){ return "<tr><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+u.role+"</td><td>"+u.joined+"</td><td><span class='pill "+(u.status==="active"?"green":"red")+"'>"+u.status+"</span></td><td>"+(u.role!=="admin" ? "<button class='btn small ghost' data-u='"+esc(u.email)+"'>"+(u.status==="active"?"Deactivate":"Activate")+"</button>" : "")+"</td></tr>"; }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-u]"), function(b){ b.addEventListener("click", function(){ var u = s.users.find(function(x){return x.email===b.dataset.u;}); u.status = u.status==="active" ? "inactive" : "active"; GH.save(); renderUsers(); renderDashboard(); }); });
+  }
+  function renderMisc(){
+    document.getElementById("t-inquiries").innerHTML = "<tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th></tr>" + (s.inquiries.map(function(i){ return "<tr><td>"+esc(i.name)+"</td><td>"+esc(i.email)+"</td><td>"+esc(i.subject)+"</td><td>"+esc(i.body)+"</td><td>"+i.date+"</td></tr>"; }).join("") || "<tr><td colspan='5'>No inquiries yet.</td></tr>");
+    document.getElementById("t-subs").innerHTML = "<tr><th>Email</th></tr>" + s.subscribers.map(function(e){ return "<tr><td>"+esc(e)+"</td></tr>"; }).join("");
+    document.getElementById("t-gifts").innerHTML = "<tr><th>Gift</th><th>Price</th><th>Description</th></tr>" + s.gifts.map(function(g){ return "<tr><td>"+esc(g.name)+"</td><td>"+GH.money(g.price)+"</td><td>"+esc(g.desc)+"</td></tr>"; }).join("");
+    document.getElementById("t-faqs").innerHTML = "<tr><th>Question</th><th>Answer</th></tr>" + s.faqs.map(function(f){ return "<tr><td>"+esc(f.q)+"</td><td>"+esc(f.a)+"</td></tr>"; }).join("");
+  }
+  function renderSettings(){
+    document.getElementById("set-name").value = s.settings.siteName;
+    document.getElementById("set-fee").value = s.settings.feePercent;
+    document.getElementById("set-email").value = s.settings.email;
+    document.getElementById("set-stripe").value = s.settings.stripeKey || "";
+    document.getElementById("set-paypal").value = s.settings.paypalId || "";
+  }
+  function renderAll(){ renderDashboard(); renderCampaigns(); renderDonations(); renderWithdrawals(); renderEvents(); renderNews(); renderUsers(); renderMisc(); renderSettings(); }
+  renderAll();
+  Array.prototype.forEach.call(document.querySelectorAll("#side a[data-sec]"), function(a){ a.addEventListener("click", function(ev){ ev.preventDefault(); Array.prototype.forEach.call(document.querySelectorAll("#side a"), function(x){x.classList.remove("on");}); a.classList.add("on"); Array.prototype.forEach.call(document.querySelectorAll(".admin-sec"), function(x){x.classList.remove("on");}); document.getElementById("sec-"+a.dataset.sec).classList.add("on"); renderAll(); }); });
+  document.getElementById("a-logout").addEventListener("click", function(ev){ ev.preventDefault(); s.session = null; GH.save(); location.href = "index.html"; });
+  document.getElementById("set-form").addEventListener("submit", function(ev){ ev.preventDefault(); s.settings.siteName = document.getElementById("set-name").value; s.settings.feePercent = Number(document.getElementById("set-fee").value); s.settings.email = document.getElementById("set-email").value; s.settings.stripeKey = document.getElementById("set-stripe").value; s.settings.paypalId = document.getElementById("set-paypal").value; GH.save(); document.getElementById("set-msg").innerHTML = '<div class="alert ok">Settings saved.</div>'; });
+};
+</script>
+</body>
+</html>

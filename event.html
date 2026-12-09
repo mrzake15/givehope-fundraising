@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event details | GiveHope</title>
+<meta name="description" content="Event details and seat booking on GiveHope.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><div id="ev-msg"></div><div class="detail">
+<div><img class="main" id="e-img" alt=""><h1 id="e-title" style="margin:18px 0 6px"></h1><p class="note" id="e-meta"></p><h2 style="margin:22px 0 8px">About this event</h2><p id="e-about"></p></div>
+<aside class="panel"><p class="big" id="e-price"></p><p class="note" id="e-left"></p>
+<form id="e-form" style="margin-top:16px">
+<div class="field"><label for="e-name">Your name</label><input id="e-name" required></div>
+<div class="field"><label for="e-email">Email</label><input id="e-email" type="email" required></div>
+<div class="field"><label for="e-seats">Places</label><input id="e-seats" type="number" min="1" max="10" value="1"></div>
+<button class="btn block" type="submit">Book now</button></form>
+<p class="note" style="margin-top:10px">Bookings are saved instantly and appear in the organiser's list.</p></aside>
+</div></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  var e = GH.state.events.find(function(x){return x.id===GH.param("id");}) || GH.state.events[0];
+  document.title = e.title + " | GiveHope";
+  var img = document.getElementById("e-img"); img.src = e.img; img.alt = e.title;
+  document.getElementById("e-title").textContent = e.title;
+  document.getElementById("e-meta").textContent = e.date + " · " + e.place + " · " + e.category;
+  document.getElementById("e-about").textContent = e.about;
+  function refresh(){ document.getElementById("e-price").textContent = e.price ? GH.money(e.price)+" per place" : "Free entry"; document.getElementById("e-left").textContent = (e.seats-e.booked) + " of " + e.seats + " places left"; }
+  refresh();
+  document.getElementById("e-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var n = Number(document.getElementById("e-seats").value||1);
+    if(n > e.seats - e.booked){ document.getElementById("ev-msg").innerHTML = '<div class="alert err">Only '+(e.seats-e.booked)+' places left.</div>'; return; }
+    e.booked += n;
+    GH.state.bookings.unshift({id:"b"+Date.now(), eventId:e.id, name:document.getElementById("e-name").value.trim(), email:document.getElementById("e-email").value.trim(), seats:n, date:new Date().toISOString().slice(0,10)});
+    GH.save(); refresh();
+    document.getElementById("ev-msg").innerHTML = '<div class="alert ok">Booked! '+n+' place(s) reserved for ' + GH.esc(document.getElementById("e-name").value.trim()) + '. A confirmation would normally be emailed to you.</div>';
+  });
+};
+</script>
+</body>
+</html>

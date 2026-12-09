@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start fundraising | GiveHope</title>
+<meta name="description" content="Create your own fundraising page in minutes on GiveHope.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+<section><div class="wrap"><div class="form">
+<h1>Start your fundraiser</h1><p class="note" style="margin-bottom:18px">Tell your story, set a goal in US dollars, and share your page with the world. Creating a page is free.</p>
+<div id="s-msg"></div>
+<form id="s-form">
+<div class="field"><label for="s-title">Campaign title</label><input id="s-title" required placeholder="e.g. Run a marathon for clean water"></div>
+<div class="field"><label for="s-cat">Category</label><select id="s-cat"></select></div>
+<div class="field"><label for="s-charity">Fundraising for (optional)</label><select id="s-charity"><option value="">A personal cause</option></select></div>
+<div class="field"><label for="s-goal">Goal amount (USD $)</label><input id="s-goal" type="number" min="10" step="1" value="1000" required></div>
+<div class="field"><label for="s-img">Photo URL (optional)</label><input id="s-img" type="url" placeholder="https://…"></div>
+<div class="field"><label for="s-story">Your story</label><textarea id="s-story" required placeholder="Why are you raising money? Who will it help?"></textarea></div>
+<button class="btn block" type="submit">Create my page</button>
+<p class="note" style="margin-top:10px">Your page appears immediately in the campaign listings and in your <a href="my-pages.html">My Pages</a> dashboard.</p>
+</form>
+</div></div></section>
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  var catSel = document.getElementById("s-cat"), chSel = document.getElementById("s-charity");
+  GH.state.categories.forEach(function(c){ var o=document.createElement("option"); o.textContent=c; catSel.appendChild(o); });
+  GH.state.charities.forEach(function(ch){ var o=document.createElement("option"); o.value=ch.id; o.textContent=ch.name; chSel.appendChild(o); });
+  var imgs = {Medical:"https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=900&q=80",Education:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80",Water:"https://images.unsplash.com/photo-1541252260730-0412e8e2108e?w=900&q=80",Food:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80",Animals:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=80",Community:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80",Emergency:"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900&q=80"};
+  document.getElementById("s-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var cat = catSel.value;
+    var c = {id:"c"+Date.now(), title:document.getElementById("s-title").value.trim(), category:cat, goal:Number(document.getElementById("s-goal").value), raised:0, supporters:0, charityId:chSel.value, owner:GH.state.session || "guest", img:document.getElementById("s-img").value.trim() || imgs[cat], story:document.getElementById("s-story").value.trim(), deadline:"2027-06-30", status:"active"};
+    GH.state.campaigns.unshift(c); GH.save();
+    location.href = "campaign.html?id=" + c.id;
+  });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News and stories | GiveHope</title>
+<meta name="description" content="News, field reports and success stories from GiveHope charities.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><h2 class="sec">News &amp; stories</h2><p class="sub">Reports from the charities and communities you support.</p><div class="grid c3" id="list"></div></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  document.getElementById("list").innerHTML = GH.state.news.map(function(n){return '<article class="card"><a href="news-detail.html?id='+n.id+'"><img loading="lazy" alt="'+GH.esc(n.title)+'" src="'+n.img+'"></a><div class="body"><span class="tag">'+GH.esc(n.category)+'</span><h3><a href="news-detail.html?id='+n.id+'">'+GH.esc(n.title)+'</a></h3><p class="note">'+GH.esc(n.body.slice(0,120))+'…</p><div class="foot"><span>'+n.date+'</span><span>'+GH.esc(n.author)+'</span></div></div></article>';}).join("");
+};
+</script>
+</body>
+</html>

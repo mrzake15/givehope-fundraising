@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover campaigns | GiveHope</title>
+<meta name="description" content="Search and browse live fundraising campaigns by category. Donate in US dollars.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><h2 class="sec">Discover campaigns</h2><p class="sub">Search live fundraisers and filter by cause. All amounts in USD.</p>
+<div class="toolbar"><input id="q" type="search" placeholder="Search by title or keyword"><select id="sort"><option value="pop">Most supporters</option><option value="raised">Most raised</option><option value="close">Closest to goal</option></select></div>
+<div class="chips" id="cats"></div>
+<div class="grid c3" id="list"></div><p class="note" id="empty" style="display:none">No campaigns match your search yet. <a href="start-fundraising.html">Start the first one</a>.</p>
+</div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  var s = GH.state, cat = GH.param("cat") || "All", q = (GH.param("q") || "");
+  document.getElementById("q").value = q;
+  function render(){
+    var cats = ["All"].concat(s.categories);
+    document.getElementById("cats").innerHTML = cats.map(function(c){return '<button class="chip'+(c===cat?" on":"")+'" data-c="'+GH.esc(c)+'">'+GH.esc(c)+'</button>';}).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#cats .chip"), function(b){ b.addEventListener("click", function(){ cat = b.dataset.c; render(); }); });
+    var term = document.getElementById("q").value.trim().toLowerCase();
+    var list = s.campaigns.filter(function(c){ return c.status==="active" && (cat==="All" || c.category===cat) && (!term || (c.title+" "+c.story).toLowerCase().indexOf(term)>=0); });
+    var sort = document.getElementById("sort").value;
+    list.sort(function(a,b){ return sort==="raised" ? b.raised-a.raised : sort==="close" ? GH.pct(b)-GH.pct(a) : b.supporters-a.supporters; });
+    document.getElementById("list").innerHTML = list.map(GH.card).join("");
+    document.getElementById("empty").style.display = list.length ? "none" : "block";
+  }
+  document.getElementById("q").addEventListener("input", render);
+  document.getElementById("sort").addEventListener("change", render);
+  render();
+};
+</script>
+</body>
+</html>

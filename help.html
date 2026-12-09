@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help centre | GiveHope</title>
+<meta name="description" content="GiveHope help centre: donating, fundraising, accounts and payouts.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="gh-header"></div>
+<main>
+
+<section><div class="wrap"><h2 class="sec">Help centre</h2><p class="sub">Search the answers below, or browse by topic.</p>
+<div class="toolbar"><input id="h-q" type="search" placeholder="Search help — try 'refund' or 'fee'"></div>
+<div class="grid c3" style="margin-bottom:30px">
+<article class="card"><div class="body"><h3>Donating</h3><p class="note">Making a donation, anonymous giving, Gift Aid-style receipts and refunds.</p><a href="faqs.html">Read donating FAQs</a></div></article>
+<article class="card"><div class="body"><h3>Fundraising</h3><p class="note">Creating a page, editing your story, sharing tips and closing a campaign.</p><a href="start-fundraising.html">Start a fundraiser</a></div></article>
+<article class="card"><div class="body"><h3>Accounts &amp; payouts</h3><p class="note">Logging in, verifying a payout account and requesting withdrawals.</p><a href="my-pages.html">Go to My Pages</a></div></article>
+</div>
+<div id="h-list"></div>
+<p class="note">Can't find your answer? <a href="contact.html">Send us a message</a> — we reply within one business day.</p></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+GH.init = function(){
+  function render(){ var term = document.getElementById("h-q").value.trim().toLowerCase(); var list = GH.state.faqs.filter(function(f){ return !term || (f.q+" "+f.a).toLowerCase().indexOf(term)>=0; }); document.getElementById("h-list").innerHTML = list.length ? list.map(function(f){return '<div class="faq"><h3>'+GH.esc(f.q)+'</h3><p>'+GH.esc(f.a)+'</p></div>';}).join("") : '<p class="note">No matching answers. Try different words, or contact us.</p>'; }
+  document.getElementById("h-q").addEventListener("input", render); render();
+};
+</script>
+</body>
+</html>
