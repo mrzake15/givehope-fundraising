@@ -64,5 +64,19 @@ window.GH_SEED = {
     {id:"w2", email:"sara@example.com", campaignId:"c3", amount:1200, status:"approved", date:"2026-11-28"}
   ],
   bookings: [], comments: [], inquiries: [], subscribers: ["reader@example.com"],
-  settings: {siteName:"GiveHope", currency:"USD", feePercent:5, email:"support@givehope.example", stripeKey:"", paypalId:""}
+  settings: {siteName:"GiveHope", currency:"USD", feePercent:5, email:"support@givehope.example", stripeKey:"", paypalId:""},
+  campaignFaqs: [
+    {campaignId:"c1", q:"How will my donation be used?", a:"Every dollar goes to the surgical team and hospital costs for Ayan's heart operation. Receipts are shared in the Updates section."},
+    {campaignId:"c1", q:"What happens if the goal is exceeded?", a:"Any extra amount stays with Little Hearts Foundation for the next child's surgery waiting list."},
+    {campaignId:"c3", q:"Who maintains the wells?", a:"Trained local caretakers maintain each well, funded by a small community contribution matched by Pure Wells International."},
+    {campaignId:"c3", q:"Can I visit a well site?", a:"Yes - contact Pure Wells International through the charity profile to join a field visit."},
+    {campaignId:"c2", q:"Which schools receive the books?", a:"The library opens at three partner schools listed in the campaign updates; shelves are catalogued by student librarians."},
+    {campaignId:"c2", q:"Can I donate books instead of money?", a:"Yes, book donations are accepted at the Bright Futures Trust office - see the charity profile for details."}
+  ],
+  campaignUpdates: [
+    {campaignId:"c1", title:"Surgery date confirmed", date:"2026-12-05", body:"The hospital has confirmed Ayan's surgery slot. Thank you to every supporter who helped us reach this point - we will post the outcome here first."},
+    {campaignId:"c1", title:"Pre-op tests complete", date:"2026-11-28", body:"All pre-operation tests are done and the doctors are happy with the results. Fundraising continues for the post-care medicines."},
+    {campaignId:"c3", title:"Second well drilled", date:"2026-12-01", body:"The second of the three wells is drilled and pumping clean water. Photos and the caretaker training schedule are available from Pure Wells International."},
+    {campaignId:"c2", title:"First 800 books catalogued", date:"2026-11-20", body:"Volunteers have catalogued the first 800 donated books. The reading corner opens to students next week."}
+  ]
 };
