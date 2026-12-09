@@ -1,0 +1,28 @@
+name: Unzip multipage site
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - multipage.zip
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace old site with unzipped site
+        run: |
+          rm -f *.html
+          unzip -o multipage.zip
+          rm -f multipage.zip
+          rm -f .github/workflows/unzip.yml
+      - name: Commit extracted site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace single-page site with multi-page site" || echo "nothing to commit"
+          git push
