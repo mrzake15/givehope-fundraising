@@ -64,7 +64,25 @@ window.GH_SEED = {
     {id:"w2", email:"sara@example.com", campaignId:"c3", amount:1200, status:"approved", date:"2026-11-28"}
   ],
   bookings: [], comments: [], inquiries: [], subscribers: ["reader@example.com"],
-  settings: {siteName:"GiveHope", tagline:"Fundraising that brings people together", currency:"USD", feePercent:5, email:"support@givehope.example", stripeKey:"", paypalId:"", heroTitle:"Fundraising that brings people together", heroText:"Start a page for a charity or a cause close to your heart, share it with friends, and watch the support roll in — every dollar tracked, every donor thanked.", announcement:"", footerText:"", theme:"blue", showCharities:true, showEvents:true, showGifts:true, showNews:true},
+  brands: ["GlobalAid", "HopeWorks", "BrightFuture", "CareBridge", "UnityHealth", "EduReach"],
+  gateways: [
+    {id:"stripe", name:"Stripe (Card)", enabled:true, detailLabel:"Stripe publishable key", detail:"", instructions:"Pay securely by debit or credit card through Stripe."},
+    {id:"paypal", name:"PayPal", enabled:true, detailLabel:"PayPal client ID", detail:"", instructions:"Pay with your PayPal balance or a linked card."},
+    {id:"bank", name:"Bank Transfer", enabled:true, detailLabel:"IBAN / account details", detail:"PK00 XXXX 0000 0000 0000 0000 (replace in admin)", instructions:"Transfer to this bank account and use your name as the payment reference."}
+  ],
+  settings: {siteName:"GiveHope", tagline:"Fundraising that brings people together", currency:"USD", feePercent:5, email:"support@givehope.example", stripeKey:"", paypalId:"", heroTitle:"Fundraising that brings people together", heroText:"Start a page for a charity or a cause close to your heart, share it with friends, and watch the support roll in — every dollar tracked, every donor thanked.", heroImage:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1000&q=80", announcement:"", footerText:"", theme:"blue", showCharities:true, showEvents:true, showGifts:true, showNews:true, showBrands:true,
+    pageContent: {
+      home: {heading:"Fundraising that brings people together", text:"Start a page for a charity or a cause close to your heart, share it with friends, and watch the support roll in — every dollar tracked, every donor thanked.", image:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1000&q=80"},
+      about: {heading:"About GiveHope", text:"GiveHope exists for one simple reason: when something matters — a child's operation, a village well, a classroom library — the people who care should be able to help in minutes, not weeks.", image:""},
+      forCharities: {heading:"Fundraising tools built for charities", text:"Give your supporters beautiful campaign pages, event ticketing, gift catalogues and real-time reporting — with payouts every week and a single, transparent platform fee.", image:"https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1000&q=80"},
+      forBusinesses: {heading:"Good for business, great for causes", text:"Rally your team around a cause: company fundraising pages, payroll giving, matched donations and sponsored places at our charity events.", image:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=80"},
+      fees: {heading:"Fees, explained simply", text:"There are no setup fees and no monthly charges. Use the calculator to see a real example in US dollars.", image:""},
+      help: {heading:"Help centre", text:"Search the answers below, or browse by topic.", image:""},
+      contact: {heading:"Contact us", text:"Questions about a donation, a campaign or a payout? Send a message and we will get back to you.", image:""},
+      startFundraising: {heading:"Start your fundraiser", text:"Tell your story, set a goal in US dollars, and share your page with the world. Creating a page is free.", image:""},
+      privacy: {heading:"Privacy policy", text:"How we collect, use and protect your information when you fundraise or donate with us.", image:""},
+      terms: {heading:"Terms & conditions", text:"The rules that keep fundraising honest and safe for donors, fundraisers and charities.", image:""}
+    }},
   campaignFaqs: [
     {campaignId:"c1", q:"How will my donation be used?", a:"Every dollar goes to the surgical team and hospital costs for Ayan's heart operation. Receipts are shared in the Updates section."},
     {campaignId:"c1", q:"What happens if the goal is exceeded?", a:"Any extra amount stays with Little Hearts Foundation for the next child's surgery waiting list."},

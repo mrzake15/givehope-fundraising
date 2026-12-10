@@ -36,6 +36,22 @@
           /* Merge stored settings over the seed defaults so states saved by
              older versions gain any new customization keys instead of breaking. */
           s.settings = Object.assign({}, seed.settings, s.settings || {});
+          /* Deep-merge per-page content so new pages/keys gain defaults while
+             the admin's saved heading/text/image for each page is kept. */
+          var pc = {};
+          Object.keys(seed.settings.pageContent || {}).forEach(function(k){
+            pc[k] = Object.assign({}, seed.settings.pageContent[k], ((s.settings.pageContent || {})[k]) || {});
+          });
+          s.settings.pageContent = pc;
+          /* New top-level collections added after v4 shipped: seed them into
+             returning visitors' saved states instead of bumping the key. */
+          ["gateways","brands","team","categories","charities","events","news","gifts","faqs"].forEach(function(k){
+            if(!Array.isArray(s[k])) s[k] = seed[k];
+          });
+          /* Final gateway list is Stripe, PayPal and Bank Transfer only —
+             drop anything else a previously saved state may contain. */
+          s.gateways = s.gateways.filter(function(g){ return ["stripe","paypal","bank"].indexOf(g.id) >= 0; });
+          if(!s.gateways.length) s.gateways = seed.gateways;
           return s;
         }
       }
@@ -109,12 +125,25 @@
       + '<div><h4>Fundraising</h4><ul><li><a href="start-fundraising.html">Start fundraising</a></li><li><a href="campaigns.html">Discover campaigns</a></li><li><a href="fees.html">Fees explained</a></li><li><a href="events.html">Events</a></li></ul></div>'
       + '<div><h4>Organisations</h4><ul><li><a href="for-charities.html">For charities</a></li><li><a href="for-businesses.html">For businesses</a></li><li><a href="charities.html">Charity directory</a></li><li><a href="team.html">Our team</a></li></ul></div>'
       + '<div><h4>Support</h4><ul><li><a href="help.html">Help centre</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact us</a></li><li><a href="about.html">About us</a></li></ul></div>'
-      + '</div><div class="foot-base"><span>© 2026 ' + window.GH.esc(st.siteName || "GiveHope") + '. A demonstration website — no real payments are processed.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Main currency: USD ($)</span></div></div></footer>';
+      + '</div><div class="foot-base"><span>© 2026 ' + window.GH.esc(st.siteName || "GiveHope") + '. A demonstration website — no real payments are processed.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div></div></footer>';
   }
+  /* Per-page customization: pages carry data-page="<key>" on <body> and
+     #pg-heading / #pg-text / #pg-img elements; values come from
+     settings.pageContent (edited in Admin → Pages). Empty values leave the
+     page's built-in static content untouched. */
+  window.GH.applyPage = function(key){
+    var pc = ((window.GH.state.settings || {}).pageContent || {})[key];
+    if(!pc) return;
+    var h = document.getElementById("pg-heading"), t = document.getElementById("pg-text"), im = document.getElementById("pg-img");
+    if(h && pc.heading) h.textContent = pc.heading;
+    if(t && pc.text) t.textContent = pc.text;
+    if(im && pc.image){ im.src = pc.image; im.style.display = ""; }
+  };
+  window.GH.isTrending = function(c){ return c.status === "active" && c.supporters >= 250; };
   window.GH.card = function(c){
     var ch = window.GH.charity(c.charityId);
     return '<article class="card"><a href="campaign.html?id='+c.id+'"><img loading="lazy" alt="'+window.GH.esc(c.title)+'" src="'+c.img+'"></a><div class="body">'
-      + '<span class="tag">'+window.GH.esc(c.category)+'</span>'
+      + '<span class="tag">'+window.GH.esc(c.category)+'</span>' + (window.GH.isTrending(c) ? ' <span class="pill amber">Trending now</span>' : '')
       + '<h3><a href="campaign.html?id='+c.id+'">'+window.GH.esc(c.title)+'</a></h3>'
       + (ch ? '<p class="note">for <a href="charity.html?id='+ch.id+'">'+window.GH.esc(ch.name)+'</a></p>' : '')
       + '<div class="progress"><i style="width:'+window.GH.pct(c)+'%"></i></div>'
@@ -128,6 +157,7 @@
     if(f) f.innerHTML = footer();
     var lo = document.getElementById("gh-logout");
     if(lo) lo.addEventListener("click", function(e){ e.preventDefault(); window.GH.state.session = null; window.GH.save(); location.href = "index.html"; });
+    if(document.body && document.body.dataset && document.body.dataset.page) window.GH.applyPage(document.body.dataset.page);
     if(window.GH.init) window.GH.init();
     /* Real content is ready: fade the skeleton out (respecting the ~500ms
        minimum visible time; the 2.5s failsafe above covers any error path). */
