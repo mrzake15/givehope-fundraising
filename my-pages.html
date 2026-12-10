@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Pages | GiveHope</title>
 <meta name="description" content="Your GiveHope fundraiser dashboard: pages, donations received and withdrawal requests.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="My Pages | GiveHope">
+<meta property="og:description" content="Your GiveHope fundraiser dashboard: pages, donations received and withdrawal requests.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/my-pages">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Pages | GiveHope">
+<meta name="twitter:description" content="Your GiveHope fundraiser dashboard: pages, donations received and withdrawal requests.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -30,14 +43,14 @@
 <script>
 GH.init = function(){
   var s = GH.state, me = s.users.find(function(u){return u.email===s.session;});
-  if(!me){ document.getElementById("m-gate").innerHTML = '<div class="alert err">Please <a href="login.html">log in</a> to see your pages.</div>'; return; }
+  if(!me){ document.getElementById("m-gate").innerHTML = '<div class="alert err">Please <a href="login">log in</a> to see your pages.</div>'; return; }
   document.getElementById("m-hello").textContent = "Signed in as " + me.name + " (" + me.email + ")";
   var mine = s.campaigns.filter(function(c){return c.owner===me.email;});
   document.getElementById("m-c1").textContent = mine.length;
   document.getElementById("m-c2").textContent = GH.money(mine.reduce(function(a,c){return a+c.raised;},0));
   document.getElementById("m-c3").textContent = mine.reduce(function(a,c){return a+c.supporters;},0);
   document.getElementById("m-c4").textContent = GH.money(s.donations.filter(function(d){return false;}).reduce(function(a,d){return a+d.amount;},0));
-  document.getElementById("m-list").innerHTML = mine.length ? mine.map(GH.card).join("") : '<p class="note">No campaigns yet. <a href="start-fundraising.html">Start your first fundraiser</a>.</p>';
+  document.getElementById("m-list").innerHTML = mine.length ? mine.map(GH.card).join("") : '<p class="note">No campaigns yet. <a href="start-fundraising">Start your first fundraiser</a>.</p>';
   var myIds = mine.map(function(c){return c.id;});
   var ds = s.donations.filter(function(d){return myIds.indexOf(d.campaignId)>=0;});
   document.getElementById("m-donations").innerHTML = ds.length ? ds.map(function(d){ var c=GH.campaign(d.campaignId); return '<div class="donor"><span><b>'+GH.esc(d.anon?"Anonymous":d.donor)+'</b> → '+GH.esc(c?c.title:"")+'<br><span class="note">'+d.date+' · '+GH.esc(d.method)+'</span></span><b>'+GH.money(d.amount)+'</b></div>'; }).join("") : '<p class="note">No donations yet.</p>';

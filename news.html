@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>News and stories | GiveHope</title>
 <meta name="description" content="News, field reports and success stories from GiveHope charities.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/news">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="News and stories | GiveHope">
+<meta property="og:description" content="News, field reports and success stories from GiveHope charities.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/news">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="News and stories | GiveHope">
+<meta name="twitter:description" content="News, field reports and success stories from GiveHope charities.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -20,7 +33,7 @@
 <script src="assets/js/app.js"></script>
 <script>
 GH.init = function(){
-  document.getElementById("list").innerHTML = GH.state.news.map(function(n){return '<article class="card"><a href="news-detail.html?id='+n.id+'"><img loading="lazy" alt="'+GH.esc(n.title)+'" src="'+n.img+'"></a><div class="body"><span class="tag">'+GH.esc(n.category)+'</span><h3><a href="news-detail.html?id='+n.id+'">'+GH.esc(n.title)+'</a></h3><p class="note">'+GH.esc(n.body.slice(0,120))+'…</p><div class="foot"><span>'+n.date+'</span><span>'+GH.esc(n.author)+'</span></div></div></article>';}).join("");
+  document.getElementById("list").innerHTML = GH.state.news.map(function(n){return '<article class="card"><a href="news-detail?id='+n.id+'"><img loading="lazy" alt="'+GH.esc(n.title)+'" src="'+n.img+'"></a><div class="body"><span class="tag">'+GH.esc(n.category)+'</span><h3><a href="news-detail?id='+n.id+'">'+GH.esc(n.title)+'</a></h3><p class="note">'+GH.esc(n.body.slice(0,120))+'…</p><div class="foot"><span>'+n.date+'</span><span>'+GH.esc(n.author)+'</span></div></div></article>';}).join("");
 };
 </script>
 </body>

@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sign up | GiveHope</title>
 <meta name="description" content="Create a free GiveHope account and start fundraising today.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/signup">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Sign up | GiveHope">
+<meta property="og:description" content="Create a free GiveHope account and start fundraising today.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/signup">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign up | GiveHope">
+<meta name="twitter:description" content="Create a free GiveHope account and start fundraising today.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -19,7 +32,7 @@
 <div class="field"><label for="r-email">Email</label><input id="r-email" type="email" required></div>
 <div class="field"><label for="r-pass">Password</label><input id="r-pass" type="password" required minlength="6"></div>
 <button class="btn block" type="submit">Sign up</button>
-<p class="note" style="margin-top:12px">Already have an account? <a href="login.html">Log in</a>. By signing up you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.</p>
+<p class="note" style="margin-top:12px">Already have an account? <a href="login">Log in</a>. By signing up you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy policy</a>.</p>
 </form>
 </div></div></section>
 </main>
@@ -34,7 +47,7 @@ GH.init = function(){
     if(GH.state.users.some(function(u){return u.email.toLowerCase()===em;})){ document.getElementById("r-msg").innerHTML = '<div class="alert err">An account with this email already exists — please log in.</div>'; return; }
     GH.state.users.push({name:document.getElementById("r-name").value.trim(), email:em, pass:document.getElementById("r-pass").value, role:"user", status:"active", joined:new Date().toISOString().slice(0,10)});
     GH.state.session = em; GH.save();
-    location.href = "my-pages.html";
+    location.href = "my-pages";
   });
 };
 </script>

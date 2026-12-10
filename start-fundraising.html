@@ -7,12 +7,12 @@
 <meta name="description" content="Create your own fundraising page in minutes on GiveHope.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0b5cad">
-<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/start-fundraising.html">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/start-fundraising">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GiveHope">
 <meta property="og:title" content="Start fundraising | GiveHope">
 <meta property="og:description" content="Create your own fundraising page in minutes on GiveHope.">
-<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/start-fundraising.html">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/start-fundraising">
 <meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start fundraising | GiveHope">
@@ -27,6 +27,12 @@
 <section><div class="wrap"><div class="form">
 <h1 id="pg-heading">Start your fundraiser</h1><img class="pg-img" id="pg-img" alt="" style="display:none"><p class="note" id="pg-text" style="margin-bottom:18px">Tell your story, set a goal in US dollars, and share your page with the world. Creating a page is free.</p>
 <div id="s-msg"></div>
+<div class="choice-grid" id="s-choices" role="radiogroup" aria-label="What are you fundraising for?">
+<label class="choice-card"><input type="radio" name="s-type" value="charity"><b>For a charity</b><span>Raise for a registered organisation and its work.</span></label>
+<label class="choice-card"><input type="radio" name="s-type" value="personal"><b>For a personal cause</b><span>Crowdfund for yourself, a loved one or a community project.</span></label>
+<label class="choice-card"><input type="radio" name="s-type" value="in-memory"><b>In memory</b><span>Create a tribute page in honour of someone special.</span></label>
+<label class="choice-card"><input type="radio" name="s-type" value="emergency"><b>Emergency</b><span>Start an urgent appeal when help cannot wait.</span></label>
+</div>
 <form id="s-form">
 <div class="field"><label for="s-title">Campaign title</label><input id="s-title" required placeholder="e.g. Run a marathon for clean water"></div>
 <div class="field"><label for="s-cat">Category</label><select id="s-cat"></select></div>
@@ -35,7 +41,7 @@
 <div class="field"><label for="s-img">Photo URL (optional)</label><input id="s-img" type="url" placeholder="https://…"></div>
 <div class="field"><label for="s-story">Your story</label><textarea id="s-story" required placeholder="Why are you raising money? Who will it help?"></textarea></div>
 <button class="btn block" type="submit">Create my page</button>
-<p class="note" style="margin-top:10px">Your page appears immediately in the campaign listings and in your <a href="my-pages.html">My Pages</a> dashboard.</p>
+<p class="note" style="margin-top:10px">Your page appears immediately in the campaign listings and in your <a href="my-pages">My Pages</a> dashboard.</p>
 </form>
 </div></div></section>
 </main>
@@ -47,13 +53,24 @@ GH.init = function(){
   var catSel = document.getElementById("s-cat"), chSel = document.getElementById("s-charity");
   GH.state.categories.forEach(function(c){ var o=document.createElement("option"); o.textContent=c; catSel.appendChild(o); });
   GH.state.charities.forEach(function(ch){ var o=document.createElement("option"); o.value=ch.id; o.textContent=ch.name; chSel.appendChild(o); });
+  var requestedType = GH.param("type"), validTypes = ["charity","personal","in-memory","emergency"];
+  var initialType = validTypes.indexOf(requestedType) >= 0 ? requestedType : "charity";
+  function selectedType(){ var el = document.querySelector('input[name="s-type"]:checked'); return el ? el.value : initialType; }
+  function applyType(type){
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="s-type"]'), function(r){ r.checked = r.value === type; });
+    if(type === "emergency") catSel.value = "Emergency";
+    if(type === "personal" || type === "in-memory") chSel.value = "";
+    if(type === "charity" && !chSel.value && GH.state.charities.length) chSel.value = GH.state.charities[0].id;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="s-type"]'), function(r){ r.addEventListener("change", function(){ applyType(r.value); }); });
+  applyType(initialType);
   var imgs = {Medical:"https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=900&q=80",Education:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80",Water:"https://images.unsplash.com/photo-1541252260730-0412e8e2108e?w=900&q=80",Food:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80",Animals:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=80",Community:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80",Emergency:"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900&q=80"};
   document.getElementById("s-form").addEventListener("submit", function(ev){
     ev.preventDefault();
     var cat = catSel.value;
-    var c = {id:"c"+Date.now(), title:document.getElementById("s-title").value.trim(), category:cat, goal:Number(document.getElementById("s-goal").value), raised:0, supporters:0, charityId:chSel.value, owner:GH.state.session || "guest", img:document.getElementById("s-img").value.trim() || imgs[cat], story:document.getElementById("s-story").value.trim(), deadline:"2027-06-30", status:"active"};
+    var c = {id:"c"+Date.now(), title:document.getElementById("s-title").value.trim(), category:cat, type:selectedType(), goal:Number(document.getElementById("s-goal").value), raised:0, supporters:0, charityId:chSel.value, owner:GH.state.session || "guest", img:document.getElementById("s-img").value.trim() || imgs[cat], story:document.getElementById("s-story").value.trim(), deadline:"2027-06-30", status:"active"};
     GH.state.campaigns.unshift(c); GH.save();
-    location.href = "campaign.html?id=" + c.id;
+    location.href = "campaign?id=" + c.id;
   });
 };
 </script>
