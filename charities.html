@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Charity directory | GiveHope</title>
 <meta name="description" content="Browse registered charities fundraising on GiveHope.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/charities">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Charity directory | GiveHope">
+<meta property="og:description" content="Browse registered charities fundraising on GiveHope.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/charities">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Charity directory | GiveHope">
+<meta name="twitter:description" content="Browse registered charities fundraising on GiveHope.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -25,7 +38,7 @@ GH.init = function(){
   function render(){
     var term = document.getElementById("q").value.trim().toLowerCase();
     var list = GH.state.charities.filter(function(ch){ return !term || (ch.name+" "+ch.about+" "+ch.category).toLowerCase().indexOf(term)>=0; });
-    document.getElementById("list").innerHTML = list.map(function(ch){return '<article class="card"><a href="charity.html?id='+ch.id+'"><img loading="lazy" alt="'+GH.esc(ch.name)+'" src="'+ch.img+'"></a><div class="body"><span class="tag">'+GH.esc(ch.category)+'</span><h3><a href="charity.html?id='+ch.id+'">'+GH.esc(ch.name)+'</a></h3><p class="note">'+GH.esc(ch.about)+'</p><div class="foot"><span>'+GH.money(ch.raised)+' raised</span><a class="btn small" href="charity.html?id='+ch.id+'">View profile</a></div></div></article>';}).join("");
+    document.getElementById("list").innerHTML = list.map(function(ch){return '<article class="card"><a href="charity?id='+ch.id+'"><img loading="lazy" alt="'+GH.esc(ch.name)+'" src="'+ch.img+'"></a><div class="body"><span class="tag">'+GH.esc(ch.category)+'</span><h3><a href="charity?id='+ch.id+'">'+GH.esc(ch.name)+'</a></h3><p class="note">'+GH.esc(ch.about)+'</p><div class="foot"><span>'+GH.money(ch.raised)+' raised</span><a class="btn small" href="charity?id='+ch.id+'">View profile</a></div></div></article>';}).join("");
   }
   document.getElementById("q").addEventListener("input", render); render();
 };

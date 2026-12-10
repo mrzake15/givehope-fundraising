@@ -7,12 +7,12 @@
 <meta name="description" content="Read this fundraiser's story and donate in US dollars on GiveHope.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0b5cad">
-<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/campaign.html">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/campaign">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GiveHope">
 <meta property="og:title" content="Campaign | GiveHope">
 <meta property="og:description" content="Read this fundraiser&#x27;s story and donate in US dollars on GiveHope.">
-<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/campaign.html">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/campaign">
 <meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Campaign | GiveHope">
@@ -32,7 +32,7 @@
 <h2 style="margin:26px 0 8px">Campaign FAQs</h2><div id="c-faqs"></div></div>
 <aside class="panel"><p class="big" id="c-raised"></p><p class="note" id="c-goal"></p><div class="progress" style="margin:12px 0"><i id="c-bar"></i></div><p class="note" id="c-stats"></p>
 <a class="btn block" id="c-donate" href="#">Donate now</a>
-<a class="btn ghost block" style="margin-top:10px" href="start-fundraising.html">Start your own fundraiser</a>
+<a class="btn ghost block" style="margin-top:10px" href="start-fundraising">Start your own fundraiser</a>
 <h3 style="margin:20px 0 4px">Share this campaign</h3>
 <div class="share-row" id="c-share"></div>
 <p class="note" style="margin-top:12px">Secure demo checkout. Donations are recorded instantly and appear here, on the homepage totals and in the fundraiser's dashboard.</p></aside>
@@ -51,13 +51,13 @@ GH.init = function(){
   var img = document.getElementById("c-img"); img.src = c.img; img.alt = c.title;
   document.getElementById("c-title").textContent = c.title;
   var ch = GH.charity(c.charityId);
-  document.getElementById("c-meta").innerHTML = GH.esc(c.category) + (ch ? ' · fundraising for <a href="charity.html?id='+ch.id+'">'+GH.esc(ch.name)+'</a>' : '') + ' · ends ' + c.deadline;
+  document.getElementById("c-meta").innerHTML = GH.esc(c.category) + (ch ? ' · fundraising for <a href="charity?id='+ch.id+'">'+GH.esc(ch.name)+'</a>' : '') + ' · ends ' + c.deadline;
   document.getElementById("c-story").textContent = c.story;
   document.getElementById("c-raised").textContent = GH.money(c.raised);
   document.getElementById("c-goal").textContent = "raised of " + GH.money(c.goal) + " goal";
   document.getElementById("c-bar").style.width = GH.pct(c) + "%";
   document.getElementById("c-stats").textContent = c.supporters + " supporters · " + GH.pct(c) + "% funded";
-  document.getElementById("c-donate").href = "donate.html?id=" + c.id;
+  document.getElementById("c-donate").href = "donate?id=" + c.id;
   var ds = GH.state.donations.filter(function(d){return d.campaignId===c.id;});
   document.getElementById("c-donors").innerHTML = ds.length ? ds.map(function(d){return '<div class="donor"><span><b>'+GH.esc(d.anon?"Anonymous":d.donor)+'</b>'+(d.msg? '<br><span class="note">"'+GH.esc(d.msg)+'"</span>':'')+'</span><b>'+GH.money(d.amount)+'</b></div>';}).join("") : '<p class="note">Be the first to donate.</p>';
   if(GH.param("thanks")) document.getElementById("thanks").innerHTML = '<div class="alert ok">Thank you! Your donation has been recorded and the totals on this page are already updated.</div>';

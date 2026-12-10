@@ -7,12 +7,12 @@
 <meta name="description" content="Make a secure donation in US dollars to a GiveHope campaign.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#0b5cad">
-<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/donate.html">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/donate">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GiveHope">
 <meta property="og:title" content="Donate | GiveHope">
 <meta property="og:description" content="Make a secure donation in US dollars to a GiveHope campaign.">
-<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/donate.html">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/donate">
 <meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Donate | GiveHope">
@@ -39,6 +39,13 @@
 <label><input type="radio" name="d-freq" value="once" checked> Give once</label>
 <label><input type="radio" name="d-freq" value="monthly"> Give monthly</label>
 </div></div>
+<div class="field gift-aid" id="d-giftaid-wrap"><label class="check-card"><input type="checkbox" id="d-giftaid"> <span><b>Add Gift Aid — boost your donation by 25% at no extra cost</b><span class="note" style="display:block;margin-top:4px">I am a taxpayer and understand that if I pay less tax than the amount claimed on all my donations in the relevant tax year, it is my responsibility to pay any difference.</span></span></label></div>
+<div class="field"><label>Optional tip to GiveHope</label><div class="tip-row" id="d-tips" role="radiogroup" aria-label="Optional tip percentage">
+<label><input type="radio" name="d-tip" value="0" checked> No tip</label>
+<label><input type="radio" name="d-tip" value="5"> 5%</label>
+<label><input type="radio" name="d-tip" value="10"> 10%</label>
+<label><input type="radio" name="d-tip" value="15"> 15%</label>
+</div><p class="note" style="margin-top:6px">Tips help us keep fundraising tools free for charities and personal causes.</p></div>
 <div class="field"><label>Payment method</label><div class="gw-grid" id="d-gateways"></div></div>
 <p class="note" id="d-summary" style="margin-bottom:14px"></p>
 <button class="btn block" type="submit">Donate now</button>
@@ -67,20 +74,38 @@ GH.init = function(){
   }).join("") : '<p class="note">No payment methods are currently enabled. Please contact us to donate.</p>';
   var feePct = Number((GH.state.settings || {}).feePercent || 0);
   document.getElementById("d-fee-pct").textContent = feePct + "%";
-  function summary(){ var gift = Number(giftSel.value||0), total = amount+gift, fee = Math.round(total*feePct)/100; document.getElementById("d-summary").textContent = "Total: $"+total.toFixed(2)+" · platform fee ("+feePct+"%): $"+fee.toFixed(2)+" · goes to the cause: $"+(total-fee).toFixed(2); }
+  var giftAidEl = document.getElementById("d-giftaid");
+  if((GH.state.settings || {}).giftAidEnabled === false) document.getElementById("d-giftaid-wrap").style.display = "none";
+  function figures(){
+    var gift = Number(giftSel.value||0), base = amount + gift;
+    var tipPct = Number((document.querySelector('input[name="d-tip"]:checked') || {}).value || 0);
+    var tip = Math.round(base * tipPct) / 100;
+    var giftAid = giftAidEl.checked && (GH.state.settings || {}).giftAidEnabled !== false;
+    var boost = giftAid ? Math.round(base * 25) / 100 : 0;
+    var fee = Math.round(base * feePct) / 100;
+    return {gift:gift, base:base, tipPct:tipPct, tip:tip, giftAid:giftAid, boost:boost, fee:fee, totalPaid:base+tip, causeValue:base-fee+boost};
+  }
+  function summary(){ var f = figures(); document.getElementById("d-summary").innerHTML = "Donation: <b>$"+f.base.toFixed(2)+"</b>"
+    + (f.tip ? " · tip to GiveHope ("+f.tipPct+"%): <b>$"+f.tip.toFixed(2)+"</b>" : "")
+    + " · total you pay: <b>$"+f.totalPaid.toFixed(2)+"</b><br>Platform fee ("+feePct+"%): $"+f.fee.toFixed(2)
+    + (f.giftAid ? " · Gift Aid boost: <b>+$"+f.boost.toFixed(2)+"</b> at no extra cost" : "")
+    + " · value to the cause: <b>$"+f.causeValue.toFixed(2)+"</b>"; }
   Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(b){ b.addEventListener("click", function(){ amount = Number(b.dataset.a); document.getElementById("d-custom").value=""; Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(x){x.classList.remove("on");}); b.classList.add("on"); summary(); }); });
   document.getElementById("d-custom").addEventListener("input", function(e){ if(e.target.value){ amount = Number(e.target.value); Array.prototype.forEach.call(document.querySelectorAll("#d-amounts button"), function(x){x.classList.remove("on");}); } summary(); });
-  giftSel.addEventListener("change", summary); summary();
+  giftSel.addEventListener("change", summary);
+  giftAidEl.addEventListener("change", summary);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="d-tip"]'), function(r){ r.addEventListener("change", summary); });
+  summary();
   document.getElementById("d-form").addEventListener("submit", function(ev){
     ev.preventDefault();
     if(!amount || amount<1){ document.getElementById("d-msg").innerHTML = '<div class="alert err">Please choose or enter an amount of at least $1.</div>'; return; }
-    var gift = Number(giftSel.value||0);
+    var f = figures();
     var methodEl = document.querySelector('input[name="d-method"]:checked');
     if(!methodEl){ document.getElementById("d-msg").innerHTML = '<div class="alert err">Please choose a payment method.</div>'; return; }
     var freqEl = document.querySelector('input[name="d-freq"]:checked');
-    GH.state.donations.unshift({id:"d"+Date.now(), campaignId:c.id, donor:document.getElementById("d-name").value.trim(), amount:amount+gift, anon:document.getElementById("d-anon").checked, date:new Date().toISOString().slice(0,10), method:methodEl.value, frequency:freqEl ? freqEl.value : "once", msg:document.getElementById("d-msgin").value.trim()});
-    c.raised += amount+gift; c.supporters += 1; GH.save();
-    location.href = "campaign.html?id="+c.id+"&thanks=1";
+    GH.state.donations.unshift({id:"d"+Date.now(), campaignId:c.id, donor:document.getElementById("d-name").value.trim(), amount:f.base, tipPercent:f.tipPct, tipAmount:f.tip, totalPaid:f.totalPaid, giftAid:f.giftAid, giftAidAmount:f.boost, anon:document.getElementById("d-anon").checked, date:new Date().toISOString().slice(0,10), method:methodEl.value, frequency:freqEl ? freqEl.value : "once", msg:document.getElementById("d-msgin").value.trim()});
+    c.raised += f.base + f.boost; c.supporters += 1; GH.save();
+    location.href = "campaign?id="+c.id+"&thanks=1";
   });
 };
 </script>

@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fundraising events | GiveHope</title>
 <meta name="description" content="Charity runs, galas and community events. Book your place on GiveHope.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/events">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Fundraising events | GiveHope">
+<meta property="og:description" content="Charity runs, galas and community events. Book your place on GiveHope.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/events">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fundraising events | GiveHope">
+<meta name="twitter:description" content="Charity runs, galas and community events. Book your place on GiveHope.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -22,7 +35,7 @@
 GH.init = function(){
   document.getElementById("list").innerHTML = GH.state.events.map(function(e){
     var left = e.seats - e.booked;
-    return '<article class="card"><a href="event.html?id='+e.id+'"><img loading="lazy" alt="'+GH.esc(e.title)+'" src="'+e.img+'"></a><div class="body"><span class="tag">'+GH.esc(e.category)+'</span><h3><a href="event.html?id='+e.id+'">'+GH.esc(e.title)+'</a></h3><p class="note">'+e.date+' · '+GH.esc(e.place)+'</p><div class="progress"><i style="width:'+Math.round(e.booked/e.seats*100)+'%"></i></div><div class="foot"><span>'+left+' places left</span><span>'+(e.price? GH.money(e.price):"Free")+'</span></div><a class="btn block" href="event.html?id='+e.id+'">Book a place</a></div></article>';
+    return '<article class="card"><a href="event?id='+e.id+'"><img loading="lazy" alt="'+GH.esc(e.title)+'" src="'+e.img+'"></a><div class="body"><span class="tag">'+GH.esc(e.category)+'</span><h3><a href="event?id='+e.id+'">'+GH.esc(e.title)+'</a></h3><p class="note">'+e.date+' · '+GH.esc(e.place)+'</p><div class="progress"><i style="width:'+Math.round(e.booked/e.seats*100)+'%"></i></div><div class="foot"><span>'+left+' places left</span><span>'+(e.price? GH.money(e.price):"Free")+'</span></div><a class="btn block" href="event?id='+e.id+'">Book a place</a></div></article>';
   }).join("");
 };
 </script>
