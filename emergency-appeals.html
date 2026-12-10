@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency appeals | GiveHope</title>
+<meta name="description" content="Support urgent emergency appeals and crisis fundraising campaigns on GiveHope.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/emergency-appeals">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Emergency appeals | GiveHope">
+<meta property="og:description" content="Support urgent emergency appeals and crisis fundraising campaigns on GiveHope.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/emergency-appeals">
+<meta property="og:image" content="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emergency appeals | GiveHope">
+<meta name="twitter:description" content="Support urgent emergency appeals and crisis fundraising campaigns on GiveHope.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000&q=80">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="emergencyAppeals">
+<div class="gh-skel" id="gh-skel" aria-hidden="true"><div class="gh-skel-in"><div class="gh-skel-head"><div class="gh-sk gh-skel-logo"></div><div class="gh-sk gh-skel-pill"></div></div><div class="gh-sk gh-skel-hero"></div><div class="gh-skel-lines"><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div></div><div class="gh-skel-cards"><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div></div></div></div>
+<div id="gh-header"></div>
+<main>
+<section class="page-hero"><div class="wrap page-hero-grid"><div><span class="tag">Emergency appeals</span><h1 id="pg-heading">Emergency appeals</h1><p class="sub" id="pg-text">When crisis strikes, speed matters. Support urgent appeals helping people affected by disaster, conflict, illness and sudden hardship.</p></div><div><img class="pg-img page-hero-img" id="pg-img" src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000&q=80" alt="Emergency appeals on GiveHope"></div></div></section>
+
+<section><div class="wrap"><h2 class="sec">Urgent appeals needing support</h2><p class="sub">These campaigns are responding to immediate need. Every donation is tracked publicly against its goal.</p><div class="grid c3" id="emergency-list"></div>
+<p class="center" style="margin-top:28px"><a class="btn emergency-btn" href="start-fundraising?type=emergency">Start an emergency appeal</a> <a class="btn ghost" href="campaigns">See all campaigns</a></p></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>GH.init=function(){document.getElementById("emergency-list").innerHTML=GH.emergencyCampaigns().map(GH.card).join("");};</script>
+</body>
+</html>

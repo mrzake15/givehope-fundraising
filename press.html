@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Press | GiveHope</title>
+<meta name="description" content="Press enquiries, media information and latest GiveHope news.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/press">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Press | GiveHope">
+<meta property="og:description" content="Press enquiries, media information and latest GiveHope news.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/press">
+<meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Press | GiveHope">
+<meta name="twitter:description" content="Press enquiries, media information and latest GiveHope news.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000&q=80">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="press">
+<div class="gh-skel" id="gh-skel" aria-hidden="true"><div class="gh-skel-in"><div class="gh-skel-head"><div class="gh-sk gh-skel-logo"></div><div class="gh-sk gh-skel-pill"></div></div><div class="gh-sk gh-skel-hero"></div><div class="gh-skel-lines"><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div></div><div class="gh-skel-cards"><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div></div></div></div>
+<div id="gh-header"></div>
+<main>
+<section class="page-hero"><div class="wrap page-hero-grid"><div><span class="tag">Press</span><h1 id="pg-heading">Press and media</h1><p class="sub" id="pg-text">Stories, facts and contacts for journalists covering fundraising, generosity and community action.</p></div><div><img class="pg-img page-hero-img" id="pg-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000&q=80" alt="Press on GiveHope"></div></div></section>
+
+<section><div class="wrap" style="max-width:860px"><h2 class="sec">Press enquiries</h2><p style="margin-bottom:14px">For interviews, campaign stories, platform data or comment on fundraising trends, contact our press team through the contact page and include your deadline.</p><p><a class="btn" href="contact">Contact the press team</a> <a class="btn ghost" href="about">About GiveHope</a></p>
+<div class="statgrid" style="margin-top:28px"><div class="stat"><span class="note">Raised on the platform</span><b id="press-raised">$0</b></div><div class="stat"><span class="note">Live campaigns</span><b id="press-camps">0</b></div><div class="stat"><span class="note">Partner charities</span><b id="press-chars">0</b></div><div class="stat"><span class="note">Supporters</span><b id="press-supporters">0</b></div></div></div></section>
+<section class="soft"><div class="wrap"><h2 class="sec">Latest news</h2><p class="sub">Recent stories and reports from the field.</p><div class="grid c3" id="press-news"></div></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>GH.init=function(){var s=GH.state;document.getElementById("press-raised").textContent=GH.money(GH.totalRaised());document.getElementById("press-camps").textContent=s.campaigns.filter(function(c){return c.status==="active";}).length;document.getElementById("press-chars").textContent=s.charities.length;document.getElementById("press-supporters").textContent=s.campaigns.reduce(function(a,c){return a+c.supporters;},0).toLocaleString();document.getElementById("press-news").innerHTML=s.news.slice(0,3).map(function(n){return '<article class="card"><a href="news-detail?id='+n.id+'"><img loading="lazy" alt="'+GH.esc(n.title)+'" src="'+n.img+'"></a><div class="body"><span class="tag">'+GH.esc(n.category)+'</span><h3><a href="news-detail?id='+n.id+'">'+GH.esc(n.title)+'</a></h3><p class="note">'+n.date+' · '+GH.esc(n.author)+'</p></div></article>';}).join("");};</script>
+</body>
+</html>

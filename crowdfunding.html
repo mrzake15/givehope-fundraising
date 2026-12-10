@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crowdfunding | GiveHope</title>
+<meta name="description" content="Crowdfund for a personal cause, community project or someone you love on GiveHope.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/crowdfunding">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Crowdfunding | GiveHope">
+<meta property="og:description" content="Crowdfund for a personal cause, community project or someone you love on GiveHope.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/crowdfunding">
+<meta property="og:image" content="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1000&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crowdfunding | GiveHope">
+<meta name="twitter:description" content="Crowdfund for a personal cause, community project or someone you love on GiveHope.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1000&q=80">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="crowdfunding">
+<div class="gh-skel" id="gh-skel" aria-hidden="true"><div class="gh-skel-in"><div class="gh-skel-head"><div class="gh-sk gh-skel-logo"></div><div class="gh-sk gh-skel-pill"></div></div><div class="gh-sk gh-skel-hero"></div><div class="gh-skel-lines"><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div></div><div class="gh-skel-cards"><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div></div></div></div>
+<div id="gh-header"></div>
+<main>
+<section class="page-hero"><div class="wrap page-hero-grid"><div><span class="tag">Crowdfunding</span><h1 id="pg-heading">Crowdfunding for the moments that matter</h1><p class="sub" id="pg-text">Raise money for a personal cause, a community project or someone you love — with a page that is simple to share and easy for supporters to trust.</p></div><div><img class="pg-img page-hero-img" id="pg-img" src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1000&q=80" alt="Crowdfunding on GiveHope"></div></div></section>
+
+<section><div class="wrap"><h2 class="sec">How crowdfunding works</h2><p class="sub">Three steps from an idea to support arriving.</p><div class="steps">
+<div class="step"><div class="n">1</div><h3>Tell your story</h3><p>Explain what happened, what you need and how every dollar will help.</p></div>
+<div class="step"><div class="n">2</div><h3>Share your page</h3><p>Send one link to friends, family, colleagues and community groups.</p></div>
+<div class="step"><div class="n">3</div><h3>Receive support</h3><p>Track donations in real time and post updates as help arrives.</p></div></div>
+<p class="center" style="margin-top:28px"><a class="btn cta-start" href="start-fundraising?type=personal">Start crowdfunding</a> <a class="btn ghost" href="campaigns">Discover campaigns</a></p></div></section>
+<section class="soft"><div class="wrap"><h2 class="sec">People crowdfunding now</h2><p class="sub">Personal and community campaigns raising money today.</p><div class="grid c3" id="crowd-list"></div></div></section>
+
+</main>
+<div id="gh-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>GH.init=function(){var list=GH.state.campaigns.filter(function(c){return c.status==="active"&&(c.type==="personal"||!c.charityId);});if(!list.length)list=GH.state.campaigns.filter(function(c){return c.status==="active";}).slice(0,3);document.getElementById("crowd-list").innerHTML=list.slice(0,6).map(GH.card).join("");};</script>
+</body>
+</html>
