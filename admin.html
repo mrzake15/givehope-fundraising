@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Panel | GiveHope</title>
 <meta name="description" content="GiveHope administration panel: dashboard, campaigns, donations, withdrawals, events, news, users and settings.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Admin Panel | GiveHope">
+<meta property="og:description" content="GiveHope administration panel: dashboard, campaigns, donations, withdrawals, events, news, users and settings.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/admin.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Admin Panel | GiveHope">
+<meta name="twitter:description" content="GiveHope administration panel: dashboard, campaigns, donations, withdrawals, events, news, users and settings.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -17,15 +30,21 @@
     <nav id="side">
       <a href="#" data-sec="dashboard" class="on">Dashboard</a>
       <a href="#" data-sec="campaigns">Campaigns</a>
+      <a href="#" data-sec="charities">Charities</a>
+      <a href="#" data-sec="categories">Categories</a>
       <a href="#" data-sec="donations">Donations</a>
       <a href="#" data-sec="withdrawals">Withdrawals</a>
       <a href="#" data-sec="events">Events &amp; participants</a>
       <a href="#" data-sec="news">News &amp; comments</a>
       <a href="#" data-sec="users">Users</a>
-      <a href="#" data-sec="inquiries">Inquiries</a>
-      <a href="#" data-sec="subscribers">Subscribers</a>
+      <a href="#" data-sec="team">Team</a>
+      <a href="#" data-sec="brands">Brands</a>
       <a href="#" data-sec="gifts">Donation gifts</a>
       <a href="#" data-sec="faqs">FAQs</a>
+      <a href="#" data-sec="inquiries">Inquiries</a>
+      <a href="#" data-sec="subscribers">Subscribers</a>
+      <a href="#" data-sec="pages">Pages</a>
+      <a href="#" data-sec="gateways">Payment Gateways</a>
       <a href="#" data-sec="settings">Settings</a>
       <a href="index.html">← View public site</a>
       <a href="#" id="a-logout">Log out</a>
@@ -45,16 +64,16 @@
       <h3 style="margin:26px 0 10px">Recent donations</h3>
       <div class="tablebox"><table id="ad-recent"></table></div>
     </section>
-    <section class="admin-sec" id="sec-campaigns"><h2 class="sec">Campaigns</h2><p class="sub">Approve, pause or delete campaigns. Changes appear on the public site immediately.</p><div class="tablebox"><table id="t-campaigns"></table></div></section>
+    <section class="admin-sec" id="sec-campaigns"><h2 class="sec">Campaigns</h2><p class="sub">Create, edit, approve, pause or delete campaigns. Changes appear on the public site immediately.</p><div class="admin-form"><h3 id="cf-heading">Create campaign</h3><div id="cf-msg"></div><form id="cf-form"><div class="form-grid"><input type="hidden" id="cf-id"><div class="field"><label for="cf-title">Campaign title</label><input id="cf-title" type="text" required></div><div class="field"><label for="cf-category">Category</label><select id="cf-category"></select></div><div class="field"><label for="cf-charity">Charity</label><select id="cf-charity"></select></div><div class="field"><label for="cf-goal">Goal amount (USD $)</label><input id="cf-goal" type="number" min="1" step="1" required></div><div class="field"><label for="cf-deadline">Deadline</label><input id="cf-deadline" type="date" ></div><div class="field"><label for="cf-status">Status</label><select id="cf-status"><option value="active">Active (live)</option><option value="paused">Paused (hidden)</option></select></div><div class="field"><label for="cf-img">Image URL</label><input id="cf-img" type="url" placeholder="https://…"></div><div class="field"><label for="cf-story">Story / description</label><textarea id="cf-story"></textarea></div></div><button class="btn" type="submit">Save campaign</button> <button class="btn ghost" type="button" id="cf-cancel">Cancel / clear</button></form></div><div class="tablebox"><table id="t-campaigns"></table></div></section><section class="admin-sec" id="sec-charities"><h2 class="sec">Charities</h2><p class="sub">Create, edit or delete the charities shown in the directory and on campaign pages.</p><div class="admin-form"><h3 id="chf-heading">Add charity</h3><div id="chf-msg"></div><form id="chf-form"><div class="form-grid"><input type="hidden" id="chf-id"><div class="field"><label for="chf-name">Charity name</label><input id="chf-name" type="text" required></div><div class="field"><label for="chf-category">Category</label><input id="chf-category" type="text" ></div><div class="field"><label for="chf-img">Image URL</label><input id="chf-img" type="url" placeholder="https://…"></div><div class="field"><label for="chf-about">About this charity</label><textarea id="chf-about"></textarea></div></div><button class="btn" type="submit">Save charity</button> <button class="btn ghost" type="button" id="chf-cancel">Cancel / clear</button></form></div><div class="tablebox"><table id="t-charities"></table></div></section><section class="admin-sec" id="sec-categories"><h2 class="sec">Categories</h2><p class="sub">Cause categories used by the campaign filters and forms.</p><div class="admin-form"><h3>Add category</h3><div id="catf-msg"></div><form id="catf-form"><div class="form-grid"><div class="field"><label for="catf-name">Category name</label><input id="catf-name" type="text" required></div></div><button class="btn" type="submit">Add category</button></form></div><div class="tablebox"><table id="t-categories"></table></div></section>
     <section class="admin-sec" id="sec-donations"><h2 class="sec">Donations / Transactions</h2><p class="sub">Every donation made on the public site, newest first.</p><div class="tablebox"><table id="t-donations"></table></div></section>
     <section class="admin-sec" id="sec-withdrawals"><h2 class="sec">Withdrawal requests</h2><p class="sub">Approve or reject fundraiser withdrawal requests.</p><div class="tablebox"><table id="t-withdrawals"></table></div></section>
-    <section class="admin-sec" id="sec-events"><h2 class="sec">Events &amp; participants</h2><p class="sub">Events and the seat bookings made on the public event pages.</p><div class="tablebox"><table id="t-events"></table></div><h3 style="margin:22px 0 10px">Bookings</h3><div class="tablebox"><table id="t-bookings"></table></div></section>
-    <section class="admin-sec" id="sec-news"><h2 class="sec">News &amp; comments</h2><p class="sub">Published articles and reader comments.</p><div class="tablebox"><table id="t-news"></table></div><h3 style="margin:22px 0 10px">Comments</h3><div class="tablebox"><table id="t-comments"></table></div></section>
+    <section class="admin-sec" id="sec-events"><h2 class="sec">Events &amp; participants</h2><p class="sub">Create, edit or delete events, and see the seat bookings made on the public event pages.</p><div class="admin-form"><h3 id="ef-heading">Create event</h3><div id="ef-msg"></div><form id="ef-form"><div class="form-grid"><input type="hidden" id="ef-id"><div class="field"><label for="ef-title">Event title</label><input id="ef-title" type="text" required></div><div class="field"><label for="ef-category">Category</label><input id="ef-category" type="text" ></div><div class="field"><label for="ef-date">Date</label><input id="ef-date" type="date" required></div><div class="field"><label for="ef-place">Place / venue</label><input id="ef-place" type="text" ></div><div class="field"><label for="ef-price">Ticket price (USD $, 0 = free)</label><input id="ef-price" type="number" min="0" step="1"></div><div class="field"><label for="ef-seats">Total seats</label><input id="ef-seats" type="number" min="1" step="1"></div><div class="field"><label for="ef-img">Image URL</label><input id="ef-img" type="url" placeholder="https://…"></div><div class="field"><label for="ef-about">About this event</label><textarea id="ef-about"></textarea></div></div><button class="btn" type="submit">Save event</button> <button class="btn ghost" type="button" id="ef-cancel">Cancel / clear</button></form></div><div class="tablebox"><table id="t-events"></table></div><h3 style="margin:22px 0 10px">Bookings</h3><div class="tablebox"><table id="t-bookings"></table></div></section>
+    <section class="admin-sec" id="sec-news"><h2 class="sec">News &amp; comments</h2><p class="sub">Publish, edit or delete articles, and moderate reader comments.</p><div class="admin-form"><h3 id="nf-heading">Publish article</h3><div id="nf-msg"></div><form id="nf-form"><div class="form-grid"><input type="hidden" id="nf-id"><div class="field"><label for="nf-title">Article title</label><input id="nf-title" type="text" required></div><div class="field"><label for="nf-category">Category</label><input id="nf-category" type="text" ></div><div class="field"><label for="nf-author">Author</label><input id="nf-author" type="text" ></div><div class="field"><label for="nf-img">Image URL</label><input id="nf-img" type="url" placeholder="https://…"></div><div class="field"><label for="nf-body">Article text</label><textarea id="nf-body"></textarea></div></div><button class="btn" type="submit">Save article</button> <button class="btn ghost" type="button" id="nf-cancel">Cancel / clear</button></form></div><div class="tablebox"><table id="t-news"></table></div><h3 style="margin:22px 0 10px">Comments</h3><div class="tablebox"><table id="t-comments"></table></div></section>
     <section class="admin-sec" id="sec-users"><h2 class="sec">Users</h2><p class="sub">Registered accounts. Deactivated users cannot log in.</p><div class="tablebox"><table id="t-users"></table></div></section>
-    <section class="admin-sec" id="sec-inquiries"><h2 class="sec">Inquiries</h2><p class="sub">Messages sent from the public contact page.</p><div class="tablebox"><table id="t-inquiries"></table></div></section>
+    <section class="admin-sec" id="sec-team"><h2 class="sec">Team</h2><p class="sub">Team members shown on the public team page.</p><div class="admin-form"><h3 id="tf-heading">Add team member</h3><div id="tf-msg"></div><form id="tf-form"><div class="form-grid"><input type="hidden" id="tf-ix"><div class="field"><label for="tf-name">Name</label><input id="tf-name" type="text" required></div><div class="field"><label for="tf-role">Role / job title</label><input id="tf-role" type="text" ></div><div class="field"><label for="tf-img">Photo URL</label><input id="tf-img" type="url" placeholder="https://…"></div></div><button class="btn" type="submit">Save team member</button> <button class="btn ghost" type="button" id="tf-cancel">Cancel / clear</button></form></div><div class="tablebox"><table id="t-team"></table></div></section><section class="admin-sec" id="sec-brands"><h2 class="sec">Brands</h2><p class="sub">Brand names shown in the homepage “Trusted by global brands” strip. Turn the whole strip on or off in Settings.</p><div class="admin-form"><h3>Add brand</h3><div id="bf-msg"></div><form id="bf-form"><div class="form-grid"><div class="field"><label for="bf-name">Brand name</label><input id="bf-name" type="text" required></div></div><button class="btn" type="submit">Add brand</button></form></div><div class="tablebox"><table id="t-brands"></table></div></section><section class="admin-sec" id="sec-inquiries"><h2 class="sec">Inquiries</h2><p class="sub">Messages sent from the public contact page.</p><div class="tablebox"><table id="t-inquiries"></table></div></section>
     <section class="admin-sec" id="sec-subscribers"><h2 class="sec">Email subscribers</h2><p class="sub">Newsletter subscribers from the homepage form.</p><div class="tablebox"><table id="t-subs"></table></div></section>
-    <section class="admin-sec" id="sec-gifts"><h2 class="sec">Donation gifts</h2><p class="sub">Gift catalogue offered at checkout.</p><div class="tablebox"><table id="t-gifts"></table></div></section>
-    <section class="admin-sec" id="sec-faqs"><h2 class="sec">FAQs</h2><p class="sub">Questions shown on the public FAQ and Help pages.</p><div class="tablebox"><table id="t-faqs"></table></div></section>
+    <section class="admin-sec" id="sec-gifts"><h2 class="sec">Donation gifts</h2><p class="sub">Gift catalogue offered at checkout and on the homepage.</p><div class="admin-form"><h3 id="gf-heading">Add gift</h3><div id="gf-msg"></div><form id="gf-form"><div class="form-grid"><input type="hidden" id="gf-id"><div class="field"><label for="gf-name">Gift name</label><input id="gf-name" type="text" required></div><div class="field"><label for="gf-price">Price (USD $)</label><input id="gf-price" type="number" min="1" step="1" required></div><div class="field"><label for="gf-desc">Description</label><textarea id="gf-desc"></textarea></div></div><button class="btn" type="submit">Save gift</button> <button class="btn ghost" type="button" id="gf-cancel">Cancel / clear</button></form></div><div class="tablebox"><table id="t-gifts"></table></div></section>
+    <section class="admin-sec" id="sec-faqs"><h2 class="sec">FAQs</h2><p class="sub">Questions shown on the public FAQ and Help pages.</p><div class="admin-form"><h3 id="ff-heading">Add FAQ</h3><div id="ff-msg"></div><form id="ff-form"><div class="form-grid"><input type="hidden" id="ff-ix"><div class="field"><label for="ff-q">Question</label><input id="ff-q" type="text" required></div><div class="field"><label for="ff-a">Answer</label><textarea id="ff-a"></textarea></div></div><button class="btn" type="submit">Save FAQ</button> <button class="btn ghost" type="button" id="ff-cancel">Cancel / clear</button></form></div><div class="tablebox"><table id="t-faqs"></table></div></section><section class="admin-sec" id="sec-pages"><h2 class="sec">Pages</h2><p class="sub">Edit every page’s heading, intro text and image. Pick a page, change the fields, save — the live page updates immediately.</p><div class="admin-form"><div id="pg-msg"></div><form id="pg-form"><div class="field"><label for="pg-page">Page to edit</label><select id="pg-page"></select></div><div class="field"><label for="pg-heading-in">Heading</label><input id="pg-heading-in" type="text" ></div><div class="field"><label for="pg-text-in">Intro text</label><textarea id="pg-text-in"></textarea></div><div class="field"><label for="pg-image-in">Image URL (leave empty for no image)</label><input id="pg-image-in" type="url" placeholder="https://…"></div><button class="btn" type="submit">Save page</button></form></div></section><section class="admin-sec" id="sec-gateways"><h2 class="sec">Payment Gateways</h2><p class="sub">Enable or disable each payment method and set its details. Enabled methods appear on the donate page exactly as configured here. Demo checkout — no real money is charged.</p><div id="gw-msg"></div><form id="gw-form"><div id="gw-list"></div><button class="btn block" type="submit">Save payment gateways</button></form></section>
     <section class="admin-sec" id="sec-settings"><h2 class="sec">Website Customization</h2><p class="sub">Control how the public website looks and reads — branding, homepage, sections and payments. Changes apply to the live site as soon as you save.</p>
       <div class="form" style="margin:0;max-width:680px"><div id="set-msg"></div>
       <form id="set-form">
@@ -71,21 +90,19 @@
         <h3 style="margin:18px 0 12px">Homepage</h3>
         <div class="field"><label for="set-hero-title">Hero title</label><input id="set-hero-title"></div>
         <div class="field"><label for="set-hero-text">Hero text</label><textarea id="set-hero-text" style="min-height:70px"></textarea></div>
+        <div class="field"><label for="set-hero-image">Hero image URL</label><input id="set-hero-image" type="url" placeholder="https://…"></div>
         <div class="field"><label for="set-announce">Announcement bar text (leave empty to hide the bar)</label><input id="set-announce" placeholder="e.g. Double donations this weekend"></div>
         <div class="field"><label><input type="checkbox" id="set-show-charities"> Show “Featured charities” section</label></div>
         <div class="field"><label><input type="checkbox" id="set-show-events"> Show “Upcoming events” section</label></div>
         <div class="field"><label><input type="checkbox" id="set-show-gifts"> Show “Give a gift” section</label></div>
         <div class="field"><label><input type="checkbox" id="set-show-news"> Show “Latest news” section</label></div>
+        <div class="field"><label><input type="checkbox" id="set-show-brands"> Show “Trusted by global brands” strip</label></div>
         <h3 style="margin:18px 0 12px">General</h3>
         <div class="field"><label for="set-email">Support email</label><input id="set-email" type="email"></div>
         <div class="field"><label for="set-footer">Footer text (leave empty for the default)</label><textarea id="set-footer" style="min-height:70px"></textarea></div>
         <div class="field"><label for="set-fee">Platform fee (%)</label><input id="set-fee" type="number" min="0" max="20" step="0.5"></div>
-        <h3 style="margin:18px 0 12px">Payments</h3>
-        <div class="field"><label>Main currency</label><input value="USD ($)" disabled><p class="note" style="margin-top:6px">Main currency is fixed to USD for this site.</p></div>
-        <div class="field"><label for="set-stripe">Stripe publishable key</label><input id="set-stripe" placeholder="pk_live_…"></div>
-        <div class="field"><label for="set-paypal">PayPal client ID</label><input id="set-paypal" placeholder="PayPal client ID"></div>
         <button class="btn block" type="submit">Save settings</button>
-        <p class="note" style="margin-top:10px">Add real gateway keys here before taking live payments. Demo checkout works without them.</p>
+        <p class="note" style="margin-top:10px">Payment methods (Stripe, PayPal, Bank Transfer) are managed in the Payment Gateways section. Page headings, text and images are managed in the Pages section.</p>
       </form></div>
     </section>
   </main>
@@ -103,6 +120,13 @@ GH.init = function(){
   panel.style.display = "grid";
   function esc(x){ return GH.esc(x); }
   function campTitle(id){ var c = GH.campaign(id); return c ? c.title : "(deleted)"; }
+  function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*999); }
+  function v(id){ return document.getElementById(id).value.trim(); }
+  function setV(id, x){ document.getElementById(id).value = x == null ? "" : x; }
+  function on(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), function(b){ b.addEventListener("click", function(){ fn(b); }); }); }
+  function msg(id, text){ var el = document.getElementById(id); if(el) el.innerHTML = '<div class="alert ok">' + esc(text) + '</div>'; }
+
+  /* ---------- Dashboard / donations / withdrawals / inquiries / subscribers ---------- */
   function renderDashboard(){
     document.getElementById("ad-raised").textContent = GH.money(GH.totalRaised());
     document.getElementById("ad-dcount").textContent = s.donations.length;
@@ -112,65 +136,274 @@ GH.init = function(){
     s.campaigns.forEach(function(c){ byCat[c.category] = (byCat[c.category]||0) + c.raised; });
     var max = Math.max.apply(null, Object.keys(byCat).map(function(k){return byCat[k];}).concat([1]));
     document.getElementById("ad-chart").innerHTML = Object.keys(byCat).map(function(k){ return '<div class="bar" style="height:'+Math.max(4, Math.round(byCat[k]/max*100))+'%"><span>$'+byCat[k].toLocaleString()+'<br>'+esc(k)+'</span></div>'; }).join("");
-    document.getElementById("ad-recent").innerHTML = "<tr><th>Donor</th><th>Campaign</th><th>Amount</th><th>Method</th><th>Date</th></tr>" + s.donations.slice(0,8).map(function(d){ return "<tr><td>"+esc(d.anon?"Anonymous":d.donor)+"</td><td>"+esc(campTitle(d.campaignId))+"</td><td>"+GH.money(d.amount)+"</td><td>"+esc(d.method)+"</td><td>"+d.date+"</td></tr>"; }).join("");
-  }
-  function renderCampaigns(){
-    document.getElementById("t-campaigns").innerHTML = "<tr><th>Title</th><th>Category</th><th>Goal</th><th>Raised</th><th>Status</th><th>Actions</th></tr>" + s.campaigns.map(function(c){ return "<tr><td>"+esc(c.title)+"</td><td>"+esc(c.category)+"</td><td>"+GH.money(c.goal)+"</td><td>"+GH.money(c.raised)+"</td><td><span class='pill "+(c.status==="active"?"green":"amber")+"'>"+c.status+"</span></td><td><button class='btn small ghost' data-tog='"+c.id+"'>"+(c.status==="active"?"Pause":"Approve")+"</button> <button class='btn small' data-del='"+c.id+"'>Delete</button></td></tr>"; }).join("");
-    bindCampaignButtons();
-  }
-  function bindCampaignButtons(){
-    Array.prototype.forEach.call(document.querySelectorAll("[data-tog]"), function(b){ b.addEventListener("click", function(){ var c = GH.campaign(b.dataset.tog); c.status = c.status==="active" ? "paused" : "active"; GH.save(); renderCampaigns(); renderDashboard(); }); });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function(b){ b.addEventListener("click", function(){ if(confirm("Delete this campaign?")){ s.campaigns = s.campaigns.filter(function(c){return c.id!==b.dataset.del;}); GH.save(); renderCampaigns(); renderDashboard(); } }); });
+    document.getElementById("ad-recent").innerHTML = "<tr><th>Donor</th><th>Campaign</th><th>Amount</th><th>Method</th><th>Date</th></tr>" + s.donations.slice(0,8).map(function(d){ return "<tr><td>"+esc(d.anon?"Anonymous":d.donor)+"</td><td>"+esc(campTitle(d.campaignId))+"</td><td>"+GH.money(d.amount)+"</td><td>"+esc(d.method)+(d.frequency==="monthly"?" (monthly)":"")+"</td><td>"+d.date+"</td></tr>"; }).join("");
   }
   function renderDonations(){
-    document.getElementById("t-donations").innerHTML = "<tr><th>Donor</th><th>Campaign</th><th>Amount</th><th>Method</th><th>Date</th></tr>" + (s.donations.map(function(d){ return "<tr><td>"+esc(d.anon?"Anonymous":d.donor)+"</td><td>"+esc(campTitle(d.campaignId))+"</td><td>"+GH.money(d.amount)+"</td><td>"+esc(d.method)+"</td><td>"+d.date+"</td></tr>"; }).join("") || "<tr><td colspan='5'>No donations yet.</td></tr>");
+    document.getElementById("t-donations").innerHTML = "<tr><th>Donor</th><th>Campaign</th><th>Amount</th><th>Method</th><th>Frequency</th><th>Date</th></tr>" + (s.donations.map(function(d){ return "<tr><td>"+esc(d.anon?"Anonymous":d.donor)+"</td><td>"+esc(campTitle(d.campaignId))+"</td><td>"+GH.money(d.amount)+"</td><td>"+esc(d.method)+"</td><td>"+esc(d.frequency||"once")+"</td><td>"+d.date+"</td></tr>"; }).join("") || "<tr><td colspan='6'>No donations yet.</td></tr>");
   }
   function renderWithdrawals(){
-    document.getElementById("t-withdrawals").innerHTML = "<tr><th>Fundraiser</th><th>Campaign</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr>" + (s.withdrawals.map(function(w){ return "<tr><td>"+esc(w.email)+"</td><td>"+esc(campTitle(w.campaignId))+"</td><td>"+GH.money(w.amount)+"</td><td>"+w.date+"</td><td><span class='pill "+(w.status==="approved"?"green":w.status==="rejected"?"red":"amber")+"'>"+w.status+"</span></td><td>"+(w.status==="pending" ? "<button class='btn small green' data-app='"+w.id+"'>Approve</button> <button class='btn small' data-rej='"+w.id+"'>Reject</button>" : "")+"</td></tr>"; }).join("") || "<tr><td colspan='6'>No requests.</td></tr>");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-app],[data-rej]"), function(b){ b.addEventListener("click", function(){ var w = s.withdrawals.find(function(x){return x.id===(b.dataset.app||b.dataset.rej);}); w.status = b.dataset.app ? "approved" : "rejected"; GH.save(); renderWithdrawals(); }); });
-  }
-  function renderEvents(){
-    document.getElementById("t-events").innerHTML = "<tr><th>Event</th><th>Date</th><th>Price</th><th>Booked</th><th>Seats</th></tr>" + s.events.map(function(e){ return "<tr><td>"+esc(e.title)+"</td><td>"+e.date+"</td><td>"+(e.price?GH.money(e.price):"Free")+"</td><td>"+e.booked+"</td><td>"+e.seats+"</td></tr>"; }).join("");
-    document.getElementById("t-bookings").innerHTML = "<tr><th>Name</th><th>Email</th><th>Event</th><th>Places</th><th>Date</th></tr>" + (s.bookings.map(function(b){ var e = s.events.find(function(x){return x.id===b.eventId;}); return "<tr><td>"+esc(b.name)+"</td><td>"+esc(b.email)+"</td><td>"+esc(e?e.title:"")+"</td><td>"+b.seats+"</td><td>"+b.date+"</td></tr>"; }).join("") || "<tr><td colspan='5'>No bookings yet.</td></tr>");
-  }
-  function renderNews(){
-    document.getElementById("t-news").innerHTML = "<tr><th>Title</th><th>Category</th><th>Author</th><th>Date</th></tr>" + s.news.map(function(n){ return "<tr><td>"+esc(n.title)+"</td><td>"+esc(n.category)+"</td><td>"+esc(n.author)+"</td><td>"+n.date+"</td></tr>"; }).join("");
-    document.getElementById("t-comments").innerHTML = "<tr><th>Name</th><th>Article</th><th>Comment</th><th>Date</th><th></th></tr>" + (s.comments.map(function(c){ var n = s.news.find(function(x){return x.id===c.newsId;}); return "<tr><td>"+esc(c.name)+"</td><td>"+esc(n?n.title:"")+"</td><td>"+esc(c.text)+"</td><td>"+c.date+"</td><td><button class='btn small' data-cdel='"+c.id+"'>Delete</button></td></tr>"; }).join("") || "<tr><td colspan='5'>No comments yet.</td></tr>");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-cdel]"), function(b){ b.addEventListener("click", function(){ s.comments = s.comments.filter(function(c){return c.id!==b.dataset.cdel;}); GH.save(); renderNews(); }); });
-  }
-  function renderUsers(){
-    document.getElementById("t-users").innerHTML = "<tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Action</th></tr>" + s.users.map(function(u){ return "<tr><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+u.role+"</td><td>"+u.joined+"</td><td><span class='pill "+(u.status==="active"?"green":"red")+"'>"+u.status+"</span></td><td>"+(u.role!=="admin" ? "<button class='btn small ghost' data-u='"+esc(u.email)+"'>"+(u.status==="active"?"Deactivate":"Activate")+"</button>" : "")+"</td></tr>"; }).join("");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-u]"), function(b){ b.addEventListener("click", function(){ var u = s.users.find(function(x){return x.email===b.dataset.u;}); u.status = u.status==="active" ? "inactive" : "active"; GH.save(); renderUsers(); renderDashboard(); }); });
+    document.getElementById("t-withdrawals").innerHTML = "<tr><th>Fundraiser</th><th>Campaign</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr>" + (s.withdrawals.map(function(w){ return "<tr><td>"+esc(w.email)+"</td><td>"+esc(campTitle(w.campaignId))+"</td><td>"+GH.money(w.amount)+"</td><td>"+w.date+"</td><td><span class='pill "+(w.status==="approved"?"green":w.status==="rejected"?"red":"amber")+"'>"+w.status+"</span></td><td>"+(w.status==="pending" ? "<button class='btn small green' data-app='"+w.id+"'>Approve</button> <button class='btn small danger' data-rej='"+w.id+"'>Reject</button>" : "")+"</td></tr>"; }).join("") || "<tr><td colspan='6'>No requests.</td></tr>");
+    on("[data-app],[data-rej]", function(b){ var w = s.withdrawals.find(function(x){return x.id===(b.dataset.app||b.dataset.rej);}); w.status = b.dataset.app ? "approved" : "rejected"; GH.save(); renderWithdrawals(); });
   }
   function renderMisc(){
-    document.getElementById("t-inquiries").innerHTML = "<tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th></tr>" + (s.inquiries.map(function(i){ return "<tr><td>"+esc(i.name)+"</td><td>"+esc(i.email)+"</td><td>"+esc(i.subject)+"</td><td>"+esc(i.body)+"</td><td>"+i.date+"</td></tr>"; }).join("") || "<tr><td colspan='5'>No inquiries yet.</td></tr>");
-    document.getElementById("t-subs").innerHTML = "<tr><th>Email</th></tr>" + s.subscribers.map(function(e){ return "<tr><td>"+esc(e)+"</td></tr>"; }).join("");
-    document.getElementById("t-gifts").innerHTML = "<tr><th>Gift</th><th>Price</th><th>Description</th></tr>" + s.gifts.map(function(g){ return "<tr><td>"+esc(g.name)+"</td><td>"+GH.money(g.price)+"</td><td>"+esc(g.desc)+"</td></tr>"; }).join("");
-    document.getElementById("t-faqs").innerHTML = "<tr><th>Question</th><th>Answer</th></tr>" + s.faqs.map(function(f){ return "<tr><td>"+esc(f.q)+"</td><td>"+esc(f.a)+"</td></tr>"; }).join("");
+    document.getElementById("t-inquiries").innerHTML = "<tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th></th></tr>" + (s.inquiries.map(function(i,ix){ return "<tr><td>"+esc(i.name)+"</td><td>"+esc(i.email)+"</td><td>"+esc(i.subject)+"</td><td>"+esc(i.body)+"</td><td>"+i.date+"</td><td><button class='btn small danger' data-idel='"+ix+"'>Delete</button></td></tr>"; }).join("") || "<tr><td colspan='6'>No inquiries yet.</td></tr>");
+    on("[data-idel]", function(b){ if(confirm("Delete this inquiry?")){ s.inquiries.splice(Number(b.dataset.idel),1); GH.save(); renderMisc(); } });
+    document.getElementById("t-subs").innerHTML = "<tr><th>Email</th><th></th></tr>" + s.subscribers.map(function(e,ix){ return "<tr><td>"+esc(e)+"</td><td><button class='btn small danger' data-sdel='"+ix+"'>Remove</button></td></tr>"; }).join("");
+    on("[data-sdel]", function(b){ if(confirm("Remove this subscriber?")){ s.subscribers.splice(Number(b.dataset.sdel),1); GH.save(); renderMisc(); } });
   }
+
+  /* ---------- Campaigns CRUD ---------- */
+  function fillCampaignForm(c){
+    setV("cf-id", c ? c.id : ""); setV("cf-title", c ? c.title : ""); setV("cf-goal", c ? c.goal : 1000);
+    setV("cf-img", c ? c.img : ""); setV("cf-story", c ? c.story : ""); setV("cf-deadline", c ? (c.deadline||"") : "");
+    document.getElementById("cf-category").value = c ? c.category : (s.categories[0]||"");
+    document.getElementById("cf-charity").value = c ? (c.charityId||"") : "";
+    document.getElementById("cf-status").value = c ? c.status : "active";
+    document.getElementById("cf-heading").textContent = c ? "Edit campaign" : "Create campaign";
+  }
+  function renderCampaigns(){
+    document.getElementById("cf-category").innerHTML = s.categories.map(function(c){return '<option>'+esc(c)+'</option>';}).join("");
+    document.getElementById("cf-charity").innerHTML = '<option value="">No charity (personal cause)</option>' + s.charities.map(function(ch){return '<option value="'+ch.id+'">'+esc(ch.name)+'</option>';}).join("");
+    document.getElementById("t-campaigns").innerHTML = "<tr><th>Title</th><th>Category</th><th>Goal</th><th>Raised</th><th>Status</th><th>Actions</th></tr>" + s.campaigns.map(function(c){ return "<tr><td>"+esc(c.title)+"</td><td>"+esc(c.category)+"</td><td>"+GH.money(c.goal)+"</td><td>"+GH.money(c.raised)+"</td><td><span class='pill "+(c.status==="active"?"green":"amber")+"'>"+c.status+"</span></td><td><button class='btn small ghost' data-cedit='"+c.id+"'>Edit</button> <button class='btn small ghost' data-tog='"+c.id+"'>"+(c.status==="active"?"Pause":"Approve")+"</button> <button class='btn small danger' data-cdel='"+c.id+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-cedit]", function(b){ fillCampaignForm(GH.campaign(b.dataset.cedit)); window.scrollTo(0,0); });
+    on("[data-tog]", function(b){ var c = GH.campaign(b.dataset.tog); c.status = c.status==="active" ? "paused" : "active"; GH.save(); renderCampaigns(); renderDashboard(); });
+    on("[data-cdel]", function(b){ if(confirm("Delete this campaign?")){ s.campaigns = s.campaigns.filter(function(c){return c.id!==b.dataset.cdel;}); GH.save(); renderCampaigns(); renderDashboard(); } });
+  }
+  document.getElementById("cf-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var id = v("cf-id"), data = { title:v("cf-title"), category:document.getElementById("cf-category").value, charityId:document.getElementById("cf-charity").value, goal:Math.max(1, Number(v("cf-goal"))||0), img:v("cf-img") || "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80", story:v("cf-story"), status:document.getElementById("cf-status").value, deadline:v("cf-deadline") || "2027-12-31" };
+    if(id){ Object.assign(GH.campaign(id), data); msg("cf-msg","Campaign updated — the public site now shows the changes."); }
+    else { s.campaigns.unshift(Object.assign({id:uid("c"), raised:0, supporters:0, owner:me.email}, data)); msg("cf-msg","Campaign created — it is now live on the homepage and campaigns page."); }
+    GH.save(); fillCampaignForm(null); renderCampaigns(); renderDashboard();
+  });
+  document.getElementById("cf-cancel").addEventListener("click", function(){ fillCampaignForm(null); });
+
+  /* ---------- Charities CRUD ---------- */
+  function fillCharityForm(ch){
+    setV("chf-id", ch ? ch.id : ""); setV("chf-name", ch ? ch.name : ""); setV("chf-category", ch ? ch.category : "");
+    setV("chf-img", ch ? ch.img : ""); setV("chf-about", ch ? ch.about : "");
+    document.getElementById("chf-heading").textContent = ch ? "Edit charity" : "Add charity";
+  }
+  function renderCharities(){
+    document.getElementById("t-charities").innerHTML = "<tr><th>Name</th><th>Category</th><th>Raised</th><th>Campaigns</th><th>Actions</th></tr>" + s.charities.map(function(ch){ return "<tr><td>"+esc(ch.name)+"</td><td>"+esc(ch.category)+"</td><td>"+GH.money(ch.raised)+"</td><td>"+ch.campaigns+"</td><td><button class='btn small ghost' data-chedit='"+ch.id+"'>Edit</button> <button class='btn small danger' data-chdel='"+ch.id+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-chedit]", function(b){ fillCharityForm(s.charities.find(function(x){return x.id===b.dataset.chedit;})); window.scrollTo(0,0); });
+    on("[data-chdel]", function(b){ if(confirm("Delete this charity?")){ s.charities = s.charities.filter(function(x){return x.id!==b.dataset.chdel;}); GH.save(); renderCharities(); renderCampaigns(); } });
+  }
+  document.getElementById("chf-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var id = v("chf-id"), data = { name:v("chf-name"), category:v("chf-category"), img:v("chf-img") || "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80", about:v("chf-about") };
+    if(id){ Object.assign(s.charities.find(function(x){return x.id===id;}), data); msg("chf-msg","Charity updated."); }
+    else { s.charities.unshift(Object.assign({id:uid("ch"), raised:0, campaigns:0}, data)); msg("chf-msg","Charity added — it now appears in the charity directory."); }
+    GH.save(); fillCharityForm(null); renderCharities(); renderCampaigns();
+  });
+  document.getElementById("chf-cancel").addEventListener("click", function(){ fillCharityForm(null); });
+
+  /* ---------- Categories ---------- */
+  function renderCategories(){
+    document.getElementById("t-categories").innerHTML = "<tr><th>Category</th><th>Campaigns</th><th></th></tr>" + s.categories.map(function(c){ return "<tr><td>"+esc(c)+"</td><td>"+s.campaigns.filter(function(x){return x.category===c;}).length+"</td><td><button class='btn small danger' data-catdel='"+esc(c)+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-catdel]", function(b){ if(confirm("Delete category '"+b.dataset.catdel+"'?")){ s.categories = s.categories.filter(function(c){return c!==b.dataset.catdel;}); GH.save(); renderCategories(); renderCampaigns(); } });
+  }
+  document.getElementById("catf-form").addEventListener("submit", function(ev){
+    ev.preventDefault(); var name = v("catf-name");
+    if(name && s.categories.indexOf(name) < 0){ s.categories.push(name); GH.save(); msg("catf-msg","Category added — it now appears in the campaign filters."); }
+    setV("catf-name",""); renderCategories(); renderCampaigns();
+  });
+
+  /* ---------- Events CRUD (+ bookings) ---------- */
+  function fillEventForm(e){
+    setV("ef-id", e ? e.id : ""); setV("ef-title", e ? e.title : ""); setV("ef-category", e ? e.category : "");
+    setV("ef-date", e ? e.date : ""); setV("ef-place", e ? e.place : ""); setV("ef-price", e ? e.price : 0);
+    setV("ef-seats", e ? e.seats : 100); setV("ef-img", e ? e.img : ""); setV("ef-about", e ? (e.about||"") : "");
+    document.getElementById("ef-heading").textContent = e ? "Edit event" : "Create event";
+  }
+  function renderEvents(){
+    document.getElementById("t-events").innerHTML = "<tr><th>Event</th><th>Date</th><th>Price</th><th>Booked</th><th>Seats</th><th>Actions</th></tr>" + s.events.map(function(e){ return "<tr><td>"+esc(e.title)+"</td><td>"+e.date+"</td><td>"+(e.price?GH.money(e.price):"Free")+"</td><td>"+e.booked+"</td><td>"+e.seats+"</td><td><button class='btn small ghost' data-eedit='"+e.id+"'>Edit</button> <button class='btn small danger' data-edel='"+e.id+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-eedit]", function(b){ fillEventForm(s.events.find(function(x){return x.id===b.dataset.eedit;})); window.scrollTo(0,0); });
+    on("[data-edel]", function(b){ if(confirm("Delete this event?")){ s.events = s.events.filter(function(x){return x.id!==b.dataset.edel;}); GH.save(); renderEvents(); } });
+    document.getElementById("t-bookings").innerHTML = "<tr><th>Name</th><th>Email</th><th>Event</th><th>Places</th><th>Date</th></tr>" + (s.bookings.map(function(b){ var e = s.events.find(function(x){return x.id===b.eventId;}); return "<tr><td>"+esc(b.name)+"</td><td>"+esc(b.email)+"</td><td>"+esc(e?e.title:"")+"</td><td>"+b.seats+"</td><td>"+b.date+"</td></tr>"; }).join("") || "<tr><td colspan='5'>No bookings yet.</td></tr>");
+  }
+  document.getElementById("ef-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var id = v("ef-id"), data = { title:v("ef-title"), category:v("ef-category"), date:v("ef-date"), place:v("ef-place"), price:Math.max(0, Number(v("ef-price"))||0), seats:Math.max(1, Number(v("ef-seats"))||1), img:v("ef-img") || "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=80", about:v("ef-about") };
+    if(id){ Object.assign(s.events.find(function(x){return x.id===id;}), data); msg("ef-msg","Event updated."); }
+    else { s.events.unshift(Object.assign({id:uid("e"), booked:0}, data)); msg("ef-msg","Event created — it now appears on the events page."); }
+    GH.save(); fillEventForm(null); renderEvents();
+  });
+  document.getElementById("ef-cancel").addEventListener("click", function(){ fillEventForm(null); });
+
+  /* ---------- News CRUD (+ comments) ---------- */
+  function fillNewsForm(n){
+    setV("nf-id", n ? n.id : ""); setV("nf-title", n ? n.title : ""); setV("nf-category", n ? n.category : "");
+    setV("nf-author", n ? n.author : ""); setV("nf-img", n ? n.img : ""); setV("nf-body", n ? n.body : "");
+    document.getElementById("nf-heading").textContent = n ? "Edit article" : "Publish article";
+  }
+  function renderNews(){
+    document.getElementById("t-news").innerHTML = "<tr><th>Title</th><th>Category</th><th>Author</th><th>Date</th><th>Actions</th></tr>" + s.news.map(function(n){ return "<tr><td>"+esc(n.title)+"</td><td>"+esc(n.category)+"</td><td>"+esc(n.author)+"</td><td>"+n.date+"</td><td><button class='btn small ghost' data-nedit='"+n.id+"'>Edit</button> <button class='btn small danger' data-ndel='"+n.id+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-nedit]", function(b){ fillNewsForm(s.news.find(function(x){return x.id===b.dataset.nedit;})); window.scrollTo(0,0); });
+    on("[data-ndel]", function(b){ if(confirm("Delete this article?")){ s.news = s.news.filter(function(x){return x.id!==b.dataset.ndel;}); GH.save(); renderNews(); } });
+    document.getElementById("t-comments").innerHTML = "<tr><th>Name</th><th>Article</th><th>Comment</th><th>Date</th><th></th></tr>" + (s.comments.map(function(c){ var n = s.news.find(function(x){return x.id===c.newsId;}); return "<tr><td>"+esc(c.name)+"</td><td>"+esc(n?n.title:"")+"</td><td>"+esc(c.text)+"</td><td>"+c.date+"</td><td><button class='btn small danger' data-cdel='"+c.id+"'>Delete</button></td></tr>"; }).join("") || "<tr><td colspan='5'>No comments yet.</td></tr>");
+    on("[data-cdel]", function(b){ s.comments = s.comments.filter(function(c){return c.id!==b.dataset.cdel;}); GH.save(); renderNews(); });
+  }
+  document.getElementById("nf-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var id = v("nf-id"), data = { title:v("nf-title"), category:v("nf-category"), author:v("nf-author") || "Editorial Team", img:v("nf-img") || "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80", body:v("nf-body") };
+    if(id){ Object.assign(s.news.find(function(x){return x.id===id;}), data); msg("nf-msg","Article updated."); }
+    else { s.news.unshift(Object.assign({id:uid("n"), date:new Date().toISOString().slice(0,10)}, data)); msg("nf-msg","Article published — it now appears on the news page."); }
+    GH.save(); fillNewsForm(null); renderNews();
+  });
+  document.getElementById("nf-cancel").addEventListener("click", function(){ fillNewsForm(null); });
+
+  /* ---------- Users (activate / delete) ---------- */
+  function renderUsers(){
+    document.getElementById("t-users").innerHTML = "<tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Actions</th></tr>" + s.users.map(function(u){ return "<tr><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+u.role+"</td><td>"+u.joined+"</td><td><span class='pill "+(u.status==="active"?"green":"red")+"'>"+u.status+"</span></td><td>"+(u.role!=="admin" ? "<button class='btn small ghost' data-u='"+esc(u.email)+"'>"+(u.status==="active"?"Deactivate":"Activate")+"</button> <button class='btn small danger' data-udel='"+esc(u.email)+"'>Delete</button>" : "<span class='note'>Administrator</span>")+"</td></tr>"; }).join("");
+    on("[data-u]", function(b){ var u = s.users.find(function(x){return x.email===b.dataset.u;}); u.status = u.status==="active" ? "inactive" : "active"; GH.save(); renderUsers(); renderDashboard(); });
+    on("[data-udel]", function(b){ if(confirm("Delete user "+b.dataset.udel+"?")){ s.users = s.users.filter(function(x){return x.email!==b.dataset.udel;}); GH.save(); renderUsers(); renderDashboard(); } });
+  }
+
+  /* ---------- Team CRUD (index-based) ---------- */
+  function fillTeamForm(m, ix){
+    setV("tf-ix", ix == null ? "" : ix); setV("tf-name", m ? m.name : ""); setV("tf-role", m ? m.role : ""); setV("tf-img", m ? m.img : "");
+    document.getElementById("tf-heading").textContent = m ? "Edit team member" : "Add team member";
+  }
+  function renderTeam(){
+    document.getElementById("t-team").innerHTML = "<tr><th>Name</th><th>Role</th><th>Actions</th></tr>" + (s.team||[]).map(function(m,ix){ return "<tr><td>"+esc(m.name)+"</td><td>"+esc(m.role)+"</td><td><button class='btn small ghost' data-tedit='"+ix+"'>Edit</button> <button class='btn small danger' data-tdel='"+ix+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-tedit]", function(b){ fillTeamForm(s.team[Number(b.dataset.tedit)], Number(b.dataset.tedit)); window.scrollTo(0,0); });
+    on("[data-tdel]", function(b){ if(confirm("Remove this team member?")){ s.team.splice(Number(b.dataset.tdel),1); GH.save(); renderTeam(); } });
+  }
+  document.getElementById("tf-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var ix = v("tf-ix"), data = { name:v("tf-name"), role:v("tf-role"), img:v("tf-img") || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" };
+    if(ix !== ""){ s.team[Number(ix)] = data; msg("tf-msg","Team member updated."); }
+    else { s.team.push(data); msg("tf-msg","Team member added — they now appear on the team page."); }
+    GH.save(); fillTeamForm(null); renderTeam();
+  });
+  document.getElementById("tf-cancel").addEventListener("click", function(){ fillTeamForm(null); });
+
+  /* ---------- Brands ---------- */
+  function renderBrands(){
+    document.getElementById("t-brands").innerHTML = "<tr><th>Brand name (shown in “Trusted by global brands”)</th><th></th></tr>" + (s.brands||[]).map(function(b,ix){ return "<tr><td>"+esc(b)+"</td><td><button class='btn small danger' data-bdel='"+ix+"'>Remove</button></td></tr>"; }).join("");
+    on("[data-bdel]", function(b){ if(confirm("Remove this brand?")){ s.brands.splice(Number(b.dataset.bdel),1); GH.save(); renderBrands(); } });
+  }
+  document.getElementById("bf-form").addEventListener("submit", function(ev){
+    ev.preventDefault(); var name = v("bf-name");
+    if(name){ s.brands.push(name); GH.save(); msg("bf-msg","Brand added — it now appears in the homepage strip."); }
+    setV("bf-name",""); renderBrands();
+  });
+
+  /* ---------- Gifts CRUD ---------- */
+  function fillGiftForm(g){
+    setV("gf-id", g ? g.id : ""); setV("gf-name", g ? g.name : ""); setV("gf-price", g ? g.price : "");
+    setV("gf-desc", g ? g.desc : "");
+    document.getElementById("gf-heading").textContent = g ? "Edit gift" : "Add gift";
+  }
+  function renderGifts(){
+    document.getElementById("t-gifts").innerHTML = "<tr><th>Gift</th><th>Price</th><th>Description</th><th>Actions</th></tr>" + s.gifts.map(function(g){ return "<tr><td>"+esc(g.name)+"</td><td>"+GH.money(g.price)+"</td><td>"+esc(g.desc)+"</td><td><button class='btn small ghost' data-gedit='"+g.id+"'>Edit</button> <button class='btn small danger' data-gdel='"+g.id+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-gedit]", function(b){ fillGiftForm(s.gifts.find(function(x){return x.id===b.dataset.gedit;})); window.scrollTo(0,0); });
+    on("[data-gdel]", function(b){ if(confirm("Delete this gift?")){ s.gifts = s.gifts.filter(function(x){return x.id!==b.dataset.gdel;}); GH.save(); renderGifts(); } });
+  }
+  document.getElementById("gf-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var id = v("gf-id"), data = { name:v("gf-name"), price:Math.max(1, Number(v("gf-price"))||0), desc:v("gf-desc") };
+    if(id){ Object.assign(s.gifts.find(function(x){return x.id===id;}), data); msg("gf-msg","Gift updated."); }
+    else { s.gifts.push(Object.assign({id:uid("g")}, data)); msg("gf-msg","Gift added to the catalogue."); }
+    GH.save(); fillGiftForm(null); renderGifts();
+  });
+  document.getElementById("gf-cancel").addEventListener("click", function(){ fillGiftForm(null); });
+
+  /* ---------- FAQs CRUD (index-based) ---------- */
+  function fillFaqForm(f, ix){
+    setV("ff-ix", ix == null ? "" : ix); setV("ff-q", f ? f.q : ""); setV("ff-a", f ? f.a : "");
+    document.getElementById("ff-heading").textContent = f ? "Edit FAQ" : "Add FAQ";
+  }
+  function renderFaqs(){
+    document.getElementById("t-faqs").innerHTML = "<tr><th>Question</th><th>Answer</th><th>Actions</th></tr>" + s.faqs.map(function(f,ix){ return "<tr><td>"+esc(f.q)+"</td><td>"+esc(f.a)+"</td><td><button class='btn small ghost' data-fedit='"+ix+"'>Edit</button> <button class='btn small danger' data-fdel='"+ix+"'>Delete</button></td></tr>"; }).join("");
+    on("[data-fedit]", function(b){ fillFaqForm(s.faqs[Number(b.dataset.fedit)], Number(b.dataset.fedit)); window.scrollTo(0,0); });
+    on("[data-fdel]", function(b){ if(confirm("Delete this FAQ?")){ s.faqs.splice(Number(b.dataset.fdel),1); GH.save(); renderFaqs(); } });
+  }
+  document.getElementById("ff-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var ix = v("ff-ix"), data = { q:v("ff-q"), a:v("ff-a") };
+    if(ix !== ""){ s.faqs[Number(ix)] = data; msg("ff-msg","FAQ updated."); }
+    else { s.faqs.push(data); msg("ff-msg","FAQ added — it now appears on the FAQ and Help pages."); }
+    GH.save(); fillFaqForm(null); renderFaqs();
+  });
+  document.getElementById("ff-cancel").addEventListener("click", function(){ fillFaqForm(null); });
+
+  /* ---------- Pages customization ---------- */
+  var PAGE_LABELS = {home:"Home (hero)", about:"About", forCharities:"For Charities", forBusinesses:"For Businesses", fees:"Fees", help:"Help Centre", contact:"Contact", startFundraising:"Start Fundraising", privacy:"Privacy Policy", terms:"Terms & Conditions"};
+  function renderPages(){
+    var sel = document.getElementById("pg-page");
+    if(!sel.options.length) sel.innerHTML = Object.keys(PAGE_LABELS).map(function(k){ return '<option value="'+k+'">'+PAGE_LABELS[k]+'</option>'; }).join("");
+    var pc = (s.settings.pageContent || {})[sel.value] || {};
+    setV("pg-heading-in", pc.heading); setV("pg-text-in", pc.text); setV("pg-image-in", pc.image);
+  }
+  document.getElementById("pg-page").addEventListener("change", renderPages);
+  document.getElementById("pg-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var key = document.getElementById("pg-page").value;
+    if(!s.settings.pageContent) s.settings.pageContent = {};
+    s.settings.pageContent[key] = { heading:v("pg-heading-in"), text:v("pg-text-in"), image:v("pg-image-in") };
+    if(key === "home"){ s.settings.heroTitle = v("pg-heading-in"); s.settings.heroText = v("pg-text-in"); s.settings.heroImage = v("pg-image-in"); }
+    GH.save(); msg("pg-msg", PAGE_LABELS[key] + " page updated — the live site now uses the new heading, text and image.");
+  });
+
+  /* ---------- Payment gateways ---------- */
+  function renderGateways(){
+    document.getElementById("gw-list").innerHTML = (s.gateways||[]).map(function(g){
+      return '<div class="gw-admin"><h3 style="margin-bottom:10px">'+esc(g.name)+'</h3>'
+        + '<div class="field"><label><input type="checkbox" id="gw-enabled-'+g.id+'"'+(g.enabled?" checked":"")+'> Enabled — show this payment method on the donate page</label></div>'
+        + '<div class="field"><label for="gw-detail-'+g.id+'">'+esc(g.detailLabel)+'</label><input id="gw-detail-'+g.id+'" value="'+esc(g.detail)+'"></div>'
+        + '<div class="field"><label for="gw-inst-'+g.id+'">Instructions shown to donors</label><textarea id="gw-inst-'+g.id+'" style="min-height:60px">'+esc(g.instructions)+'</textarea></div></div>';
+    }).join("");
+  }
+  document.getElementById("gw-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    (s.gateways||[]).forEach(function(g){
+      g.enabled = document.getElementById("gw-enabled-"+g.id).checked;
+      g.detail = v("gw-detail-"+g.id);
+      g.instructions = v("gw-inst-"+g.id);
+      if(g.id === "stripe") s.settings.stripeKey = g.detail;
+      if(g.id === "paypal") s.settings.paypalId = g.detail;
+    });
+    GH.save(); msg("gw-msg","Payment gateways saved — the donate page now offers exactly the enabled methods with these details.");
+  });
+
+  /* ---------- Website customization settings ---------- */
   function renderSettings(){
     var st = s.settings;
-    document.getElementById("set-name").value = st.siteName || "";
-    document.getElementById("set-tagline").value = st.tagline || "";
+    setV("set-name", st.siteName); setV("set-tagline", st.tagline);
     document.getElementById("set-theme").value = st.theme || "blue";
-    document.getElementById("set-hero-title").value = st.heroTitle || "";
-    document.getElementById("set-hero-text").value = st.heroText || "";
-    document.getElementById("set-announce").value = st.announcement || "";
+    setV("set-hero-title", st.heroTitle); setV("set-hero-text", st.heroText); setV("set-hero-image", st.heroImage);
+    setV("set-announce", st.announcement);
     document.getElementById("set-show-charities").checked = st.showCharities !== false;
     document.getElementById("set-show-events").checked = st.showEvents !== false;
     document.getElementById("set-show-gifts").checked = st.showGifts !== false;
     document.getElementById("set-show-news").checked = st.showNews !== false;
-    document.getElementById("set-email").value = st.email || "";
-    document.getElementById("set-footer").value = st.footerText || "";
-    document.getElementById("set-fee").value = st.feePercent;
-    document.getElementById("set-stripe").value = st.stripeKey || "";
-    document.getElementById("set-paypal").value = st.paypalId || "";
+    document.getElementById("set-show-brands").checked = st.showBrands !== false;
+    setV("set-email", st.email); setV("set-footer", st.footerText); setV("set-fee", st.feePercent);
   }
-  function renderAll(){ renderDashboard(); renderCampaigns(); renderDonations(); renderWithdrawals(); renderEvents(); renderNews(); renderUsers(); renderMisc(); renderSettings(); }
+  document.getElementById("set-form").addEventListener("submit", function(ev){
+    ev.preventDefault(); var st = s.settings;
+    st.siteName = v("set-name"); st.tagline = v("set-tagline"); st.theme = document.getElementById("set-theme").value;
+    st.heroTitle = v("set-hero-title"); st.heroText = v("set-hero-text"); st.heroImage = v("set-hero-image");
+    st.announcement = v("set-announce");
+    st.showCharities = document.getElementById("set-show-charities").checked;
+    st.showEvents = document.getElementById("set-show-events").checked;
+    st.showGifts = document.getElementById("set-show-gifts").checked;
+    st.showNews = document.getElementById("set-show-news").checked;
+    st.showBrands = document.getElementById("set-show-brands").checked;
+    st.email = v("set-email"); st.footerText = v("set-footer"); st.feePercent = Number(v("set-fee")) || 0;
+    if(!st.pageContent) st.pageContent = {};
+    if(!st.pageContent.home) st.pageContent.home = {};
+    st.pageContent.home.heading = st.heroTitle; st.pageContent.home.text = st.heroText; st.pageContent.home.image = st.heroImage;
+    GH.save(); if(GH.applyTheme) GH.applyTheme();
+    msg("set-msg","Settings saved — the live site now uses them.");
+  });
+
+  function renderAll(){ renderDashboard(); renderCampaigns(); renderCharities(); renderCategories(); renderDonations(); renderWithdrawals(); renderEvents(); renderNews(); renderUsers(); renderTeam(); renderBrands(); renderGifts(); renderFaqs(); renderMisc(); renderPages(); renderGateways(); renderSettings(); }
   renderAll();
   Array.prototype.forEach.call(document.querySelectorAll("#side a[data-sec]"), function(a){ a.addEventListener("click", function(ev){ ev.preventDefault(); Array.prototype.forEach.call(document.querySelectorAll("#side a"), function(x){x.classList.remove("on");}); a.classList.add("on"); Array.prototype.forEach.call(document.querySelectorAll(".admin-sec"), function(x){x.classList.remove("on");}); document.getElementById("sec-"+a.dataset.sec).classList.add("on"); renderAll(); }); });
   document.getElementById("a-logout").addEventListener("click", function(ev){ ev.preventDefault(); s.session = null; GH.save(); location.href = "index.html"; });
-  document.getElementById("set-form").addEventListener("submit", function(ev){ ev.preventDefault(); var st = s.settings; st.siteName = document.getElementById("set-name").value; st.tagline = document.getElementById("set-tagline").value; st.theme = document.getElementById("set-theme").value; st.heroTitle = document.getElementById("set-hero-title").value; st.heroText = document.getElementById("set-hero-text").value; st.announcement = document.getElementById("set-announce").value; st.showCharities = document.getElementById("set-show-charities").checked; st.showEvents = document.getElementById("set-show-events").checked; st.showGifts = document.getElementById("set-show-gifts").checked; st.showNews = document.getElementById("set-show-news").checked; st.email = document.getElementById("set-email").value; st.footerText = document.getElementById("set-footer").value; st.feePercent = Number(document.getElementById("set-fee").value); st.stripeKey = document.getElementById("set-stripe").value; st.paypalId = document.getElementById("set-paypal").value; GH.save(); if(GH.applyTheme) GH.applyTheme(); document.getElementById("set-msg").innerHTML = '<div class="alert ok">Settings saved — the live site now uses them.</div>'; });
 };
 </script>
 </body>

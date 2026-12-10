@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Donate | GiveHope</title>
 <meta name="description" content="Make a secure donation in US dollars to a GiveHope campaign.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b5cad">
+<link rel="canonical" href="https://mrzake15.github.io/givehope-fundraising/donate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiveHope">
+<meta property="og:title" content="Donate | GiveHope">
+<meta property="og:description" content="Make a secure donation in US dollars to a GiveHope campaign.">
+<meta property="og:url" content="https://mrzake15.github.io/givehope-fundraising/donate.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Donate | GiveHope">
+<meta name="twitter:description" content="Make a secure donation in US dollars to a GiveHope campaign.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1200&q=80">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -22,7 +35,11 @@
 <div class="field"><label for="d-email">Email</label><input id="d-email" type="email" required placeholder="you@example.com"></div>
 <div class="field"><label for="d-msgin">Message of support (optional)</label><textarea id="d-msgin" style="min-height:70px"></textarea></div>
 <div class="field"><label><input type="checkbox" id="d-anon"> Donate anonymously (hide my name on the donor wall)</label></div>
-<div class="field"><label for="d-method">Payment method (demo)</label><select id="d-method"><option>Card</option><option>PayPal</option></select></div>
+<div class="field"><label>How often?</label><div class="freq-row">
+<label><input type="radio" name="d-freq" value="once" checked> Give once</label>
+<label><input type="radio" name="d-freq" value="monthly"> Give monthly</label>
+</div></div>
+<div class="field"><label>Payment method</label><div class="gw-grid" id="d-gateways"></div></div>
 <p class="note" id="d-summary" style="margin-bottom:14px"></p>
 <button class="btn block" type="submit">Donate now</button>
 <p class="note" style="margin-top:10px">Demo checkout — no real card is charged. A <span id="d-fee-pct">5%</span> platform fee is included in the summary; the rest goes to the cause.</p>
@@ -40,6 +57,14 @@ GH.init = function(){
   document.getElementById("d-amounts").innerHTML = amounts.map(function(a){return '<button type="button" data-a="'+a+'" class="'+(a===25?"on":"")+'">$'+a+'</button>';}).join("");
   var giftSel = document.getElementById("d-gift");
   GH.state.gifts.forEach(function(g){ var o=document.createElement("option"); o.value=g.price; o.textContent=g.name+" — $"+g.price; giftSel.appendChild(o); });
+  var enabledGateways = (GH.state.gateways || []).filter(function(g){ return g.enabled; });
+  document.getElementById("d-gateways").innerHTML = enabledGateways.length ? enabledGateways.map(function(g,i){
+    var manual = g.id === "bank";
+    return '<label class="gw-card"><input type="radio" name="d-method" value="'+GH.esc(g.name)+'"'+(i===0?" checked":"")+'><b>'+GH.esc(g.name)+'</b>'
+      + (g.instructions ? '<span class="note" style="display:block;margin-top:4px">'+GH.esc(g.instructions)+'</span>' : '')
+      + (manual && g.detail ? '<span class="gw-detail">'+GH.esc(g.detail)+'</span>' : '')
+      + '</label>';
+  }).join("") : '<p class="note">No payment methods are currently enabled. Please contact us to donate.</p>';
   var feePct = Number((GH.state.settings || {}).feePercent || 0);
   document.getElementById("d-fee-pct").textContent = feePct + "%";
   function summary(){ var gift = Number(giftSel.value||0), total = amount+gift, fee = Math.round(total*feePct)/100; document.getElementById("d-summary").textContent = "Total: $"+total.toFixed(2)+" · platform fee ("+feePct+"%): $"+fee.toFixed(2)+" · goes to the cause: $"+(total-fee).toFixed(2); }
@@ -50,7 +75,10 @@ GH.init = function(){
     ev.preventDefault();
     if(!amount || amount<1){ document.getElementById("d-msg").innerHTML = '<div class="alert err">Please choose or enter an amount of at least $1.</div>'; return; }
     var gift = Number(giftSel.value||0);
-    GH.state.donations.unshift({id:"d"+Date.now(), campaignId:c.id, donor:document.getElementById("d-name").value.trim(), amount:amount+gift, anon:document.getElementById("d-anon").checked, date:new Date().toISOString().slice(0,10), method:document.getElementById("d-method").value, msg:document.getElementById("d-msgin").value.trim()});
+    var methodEl = document.querySelector('input[name="d-method"]:checked');
+    if(!methodEl){ document.getElementById("d-msg").innerHTML = '<div class="alert err">Please choose a payment method.</div>'; return; }
+    var freqEl = document.querySelector('input[name="d-freq"]:checked');
+    GH.state.donations.unshift({id:"d"+Date.now(), campaignId:c.id, donor:document.getElementById("d-name").value.trim(), amount:amount+gift, anon:document.getElementById("d-anon").checked, date:new Date().toISOString().slice(0,10), method:methodEl.value, frequency:freqEl ? freqEl.value : "once", msg:document.getElementById("d-msgin").value.trim()});
     c.raised += amount+gift; c.supporters += 1; GH.save();
     location.href = "campaign.html?id="+c.id+"&thanks=1";
   });
