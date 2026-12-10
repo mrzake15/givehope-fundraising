@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /givehope-fundraising/gh-admin
+Disallow: /givehope-fundraising/login
+Disallow: /givehope-fundraising/my-pages
+
+Sitemap: https://mrzake15.github.io/givehope-fundraising/sitemap.xml
