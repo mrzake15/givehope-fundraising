@@ -24,16 +24,18 @@
 <div class="gh-skel" id="gh-skel" aria-hidden="true"><div class="gh-skel-in"><div class="gh-skel-head"><div class="gh-sk gh-skel-logo"></div><div class="gh-sk gh-skel-pill"></div></div><div class="gh-sk gh-skel-hero"></div><div class="gh-skel-lines"><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div></div><div class="gh-skel-cards"><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div><div class="gh-skel-card"><div class="gh-sk gh-skel-img"></div><div class="gh-sk gh-skel-line"></div><div class="gh-sk gh-skel-line short"></div><div class="gh-sk gh-skel-btn"></div></div></div></div></div>
 <div id="gh-header"></div>
 <main>
-<section><div class="wrap"><div class="form">
-<h1>Log in</h1><p class="note" style="margin-bottom:18px">Welcome back. Manage your pages, donations and withdrawals.</p>
+<section class="login-wrap"><div class="wrap"><div class="login-card">
+<div class="login-brand"><span class="logo" id="login-logo">Give<span>Hope</span></span></div>
+<h1>Welcome back</h1>
+<p class="login-sub">Log in to manage your fundraising pages, donations and withdrawals.</p>
 <div id="l-msg"></div>
-<form id="l-form">
-<div class="field"><label for="l-email">Email</label><input id="l-email" type="email" required placeholder="you@example.com"></div>
-<div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" required></div>
-<button class="btn block" type="submit">Log in</button>
-<p class="note" style="margin-top:12px">New to GiveHope? <a href="signup">Create an account</a></p>
-<p class="note" style="margin-top:8px">Demo accounts — fundraiser: user@infyfund.com / User@Infy#7391 · site manager: admin@infyfund.com / Admin@Infy#7391</p>
+<form id="l-form" novalidate>
+<div class="field"><label for="l-email">Email address</label><input id="l-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="l-pass">Password</label><div class="pw-wrap"><input id="l-pass" type="password" required autocomplete="current-password" placeholder="Your password"><button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<button class="btn block login-btn" type="submit">Log in</button>
+<p class="login-alt">New to GiveHope? <a href="signup">Create an account</a></p>
 </form>
+<p class="login-trust"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Secure fundraising — your pages and donations, protected.</span></p>
 </div></div></section>
 </main>
 <div id="gh-footer"></div>
@@ -41,10 +43,31 @@
 <script src="assets/js/app.js"></script>
 <script>
 GH.init = function(){
+  /* Brand mark follows the admin-customized site name, like the header logo. */
+  var st = GH.state.settings || {}, name = String(st.siteName || "GiveHope").trim() || "GiveHope";
+  var sp = name.indexOf(" ");
+  document.getElementById("login-logo").innerHTML = sp < 0 ? GH.esc(name)
+    : GH.esc(name.slice(0, sp + 1)) + "<span>" + GH.esc(name.slice(sp + 1)) + "</span>";
+  /* Pre-fill the demo fundraiser ("login as a user") account so the owner can
+     simply press Log in. Values come from state, never printed on the page;
+     both fields stay fully editable (admin credentials still work). */
+  var demo = GH.state.users.find(function(x){ return x.role !== "admin" && x.status === "active"; });
+  if(demo){
+    document.getElementById("l-email").value = demo.email;
+    document.getElementById("l-pass").value = demo.pass;
+  }
+  var pw = document.getElementById("l-pass"), tg = document.getElementById("pw-toggle");
+  tg.addEventListener("click", function(){
+    var show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    tg.setAttribute("aria-pressed", show ? "true" : "false");
+    tg.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    pw.focus();
+  });
   document.getElementById("l-form").addEventListener("submit", function(ev){
     ev.preventDefault();
-    var em = document.getElementById("l-email").value.trim().toLowerCase(), pw = document.getElementById("l-pass").value;
-    var u = GH.state.users.find(function(x){return x.email.toLowerCase()===em && x.pass===pw;});
+    var em = document.getElementById("l-email").value.trim().toLowerCase(), pwv = pw.value;
+    var u = GH.state.users.find(function(x){return x.email.toLowerCase()===em && x.pass===pwv;});
     if(!u){ document.getElementById("l-msg").innerHTML = '<div class="alert err">Email or password not recognised. Please try again.</div>'; return; }
     if(u.status !== "active"){ document.getElementById("l-msg").innerHTML = '<div class="alert err">This account is currently deactivated.</div>'; return; }
     GH.state.session = u.email; GH.save();
