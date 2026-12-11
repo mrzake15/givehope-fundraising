@@ -97,19 +97,33 @@
   var NAV = [["./","Home"],["campaigns","Campaigns"],["charities","Charities"],["events","Events"],["news","News"],["about","About"],["help","Help"]];
   function header(){
     var s = window.GH.state, st = s.settings || {}, user = s.session ? s.users.find(function(u){return u.email===s.session;}) : null;
-    var auth = user
-      ? '<a href="' + (user.role==="admin" ? "my-pages" : "my-pages") + '">My Pages</a><a href="#" id="gh-logout">Log out (' + window.GH.esc(user.name.split(" ")[0]) + ')</a>'
-      : '<a href="login">Log in</a><a href="signup">Sign up</a>';
+    var auth;
+    if(user){
+      var first = user.name.split(" ")[0];
+      auth = '<a class="h-mypages" href="my-pages">My Pages</a>'
+        + '<span class="h-user"><span class="h-avatar" aria-hidden="true">' + window.GH.esc(first.charAt(0).toUpperCase()) + '</span><span class="h-uname">' + window.GH.esc(first) + '</span></span>'
+        + '<a class="h-login" href="#" id="gh-logout">Log out</a>';
+    } else {
+      auth = '<a class="h-login" href="login">Log in</a><a class="btn small h-signup" href="signup">Sign up</a>';
+    }
     var np = nameParts(st.siteName);
     var logo = window.GH.esc(np.first) + (np.rest ? '<span>' + window.GH.esc(np.rest) + '</span>' : '');
     var announce = st.announcement ? '<div class="announce">' + window.GH.esc(st.announcement) + '</div>' : '';
+    /* Active nav link: match the last path segment (extensionless clean URLs,
+       with a .html fallback for local file serving) to the nav href. */
+    var seg = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    var cur = (!seg || seg === "index") ? "./" : seg;
+    var nav = NAV.map(function(n){
+      var on = n[0] === cur;
+      return '<a href="' + n[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>';
+    }).join("");
+    var searchIcon = '<svg class="h-search-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
     return announce
       + '<header class="site"><div class="header-in">'
       + '<div class="h-brand"><a class="logo" href="./">' + logo + '</a>'
       + '<div class="h-auth">' + auth + '</div></div>'
-      + '<nav class="main">' + NAV.map(function(n){return '<a href="'+n[0]+'">'+n[1]+'</a>';}).join("") + '</nav>'
-      + '<form class="header-search" action="campaigns" method="get"><input name="q" type="search" placeholder="Search campaigns and charities" aria-label="Search"><button type="submit">Search</button></form>'
-      + '<div class="h-cta"><a class="btn small cta-start" href="start-fundraising">Start fundraising</a></div>'
+      + '<nav class="main" aria-label="Main">' + nav + '</nav>'
+      + '<form class="header-search" action="campaigns" method="get" role="search">' + searchIcon + '<input name="q" type="search" placeholder="Search campaigns and charities" aria-label="Search"><button type="submit">Search</button></form>'
       + '</div></header>';
   }
   function footer(){
