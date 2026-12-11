@@ -69,13 +69,18 @@ GH.init = function(){
     var manual = g.id === "bank", meta = GH.payMeta(g);
     var expand = (g.instructions ? '<span class="note gw-inst">'+GH.esc(g.instructions)+'</span>' : '')
       + (manual && g.detail ? '<span class="gw-detail">'+GH.esc(g.detail)+'</span>' : '');
-    return '<label class="gw-card" data-gw="'+GH.esc(g.id)+'" style="--pa:'+meta.accent+';--pa2:'+meta.accent2+';--i:'+i+'">'
+    return '<label class="gw-card'+(i===0?" selected":"")+'" data-gw="'+GH.esc(g.id)+'" style="--pa:'+meta.accent+';--pa2:'+meta.accent2+';--i:'+i+'">'
       + '<input type="radio" name="d-method" value="'+GH.esc(g.name)+'"'+(i===0?" checked":"")+'>'
       + '<span class="gw-main">'+GH.payLogo(g)+'</span>'
-      + '<span class="gw-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>'
       + (expand ? '<span class="gw-expand">'+expand+'</span>' : '')
       + '</label>';
   }).join("") : '<p class="note">No payment methods are currently enabled. Please contact us to donate.</p>';
+  document.getElementById("d-gateways").addEventListener("change", function(ev){
+    if(ev.target.name !== "d-method") return;
+    Array.prototype.forEach.call(document.querySelectorAll(".gw-card"), function(card){
+      card.classList.toggle("selected", card.contains(ev.target) && ev.target.checked);
+    });
+  });
   var feePct = Number((GH.state.settings || {}).feePercent || 0);
   document.getElementById("d-fee-pct").textContent = feePct + "%";
   var giftAidEl = document.getElementById("d-giftaid");
