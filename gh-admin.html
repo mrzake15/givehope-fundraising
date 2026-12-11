@@ -357,7 +357,7 @@ GH.init = function(){
   /* ---------- Payment gateways ---------- */
   function renderGateways(){
     document.getElementById("gw-list").innerHTML = (s.gateways||[]).map(function(g){
-      return '<div class="gw-admin"><h3 style="margin-bottom:10px">'+esc(g.name)+'</h3>'
+      return '<div class="gw-admin"><div class="gw-admin-head">'+GH.payLogo(g)+'</div>'
         + '<div class="field"><label><input type="checkbox" id="gw-enabled-'+g.id+'"'+(g.enabled?" checked":"")+'> Enabled — show this payment method on the donate page</label></div>'
         + '<div class="field"><label for="gw-detail-'+g.id+'">'+esc(g.detailLabel)+'</label><input id="gw-detail-'+g.id+'" value="'+esc(g.detail)+'"></div>'
         + '<div class="field"><label for="gw-inst-'+g.id+'">Instructions shown to donors</label><textarea id="gw-inst-'+g.id+'" style="min-height:60px">'+esc(g.instructions)+'</textarea></div></div>';

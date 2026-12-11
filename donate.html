@@ -66,10 +66,14 @@ GH.init = function(){
   GH.state.gifts.forEach(function(g){ var o=document.createElement("option"); o.value=g.price; o.textContent=g.name+" — $"+g.price; giftSel.appendChild(o); });
   var enabledGateways = (GH.state.gateways || []).filter(function(g){ return g.enabled; });
   document.getElementById("d-gateways").innerHTML = enabledGateways.length ? enabledGateways.map(function(g,i){
-    var manual = g.id === "bank";
-    return '<label class="gw-card"><input type="radio" name="d-method" value="'+GH.esc(g.name)+'"'+(i===0?" checked":"")+'><b>'+GH.esc(g.name)+'</b>'
-      + (g.instructions ? '<span class="note" style="display:block;margin-top:4px">'+GH.esc(g.instructions)+'</span>' : '')
-      + (manual && g.detail ? '<span class="gw-detail">'+GH.esc(g.detail)+'</span>' : '')
+    var manual = g.id === "bank", meta = GH.payMeta(g);
+    var expand = (g.instructions ? '<span class="note gw-inst">'+GH.esc(g.instructions)+'</span>' : '')
+      + (manual && g.detail ? '<span class="gw-detail">'+GH.esc(g.detail)+'</span>' : '');
+    return '<label class="gw-card" data-gw="'+GH.esc(g.id)+'" style="--pa:'+meta.accent+';--pa2:'+meta.accent2+';--i:'+i+'">'
+      + '<input type="radio" name="d-method" value="'+GH.esc(g.name)+'"'+(i===0?" checked":"")+'>'
+      + '<span class="gw-main">'+GH.payLogo(g)+'</span>'
+      + '<span class="gw-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>'
+      + (expand ? '<span class="gw-expand">'+expand+'</span>' : '')
       + '</label>';
   }).join("") : '<p class="note">No payment methods are currently enabled. Please contact us to donate.</p>';
   var feePct = Number((GH.state.settings || {}).feePercent || 0);
