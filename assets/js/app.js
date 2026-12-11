@@ -121,6 +121,30 @@
       + '<span class="brand-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon.svg + '</svg></span>'
       + '<span class="brand-name">' + window.GH.esc(name) + '</span></span>';
   };
+  /* Original payment-method logo lockups (nominative name + our own icon /
+     wordmark styling — NOT the providers' logo files). Used on the donate
+     page cards and the admin Payment Gateways previews. */
+  window.GH.PAY_LOGOS = {
+    stripe: {accent:"#635bff", accent2:"#8b5cf6", sub:"Debit / credit card",
+      word:'<span class="pay-word pay-stripe">stripe</span>',
+      svg:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 9.8h19M6 15.2h4.5"/>'},
+    paypal: {accent:"#0070e0", accent2:"#003087", sub:"Pay with your PayPal account",
+      word:'<span class="pay-word"><span class="pay-pp-a">Pay</span><span class="pay-pp-b">Pal</span></span>',
+      svg:'<path d="M8.2 20.2 9.6 4.6a.8.8 0 0 1 .8-.7h4.4a4.6 4.6 0 0 1 .6 9.1H11"/><path d="M11.4 20.2l.9-5.2a.8.8 0 0 1 .8-.7h3.4a3.9 3.9 0 0 1 .5 7.7h-2.2" opacity=".55"/>'},
+    bank:   {accent:"#334155", accent2:"#102a43", sub:"Direct bank payment",
+      word:'<span class="pay-word pay-bank">Bank Transfer</span>',
+      svg:'<path d="M3 9.2 12 3.8l9 5.4M4.5 9.2v8.3M9.2 9.2v8.3M14.8 9.2v8.3M19.5 9.2v8.3M2.8 20.4h18.4M2.8 17.5h18.4"/>'},
+    generic:{accent:"#0b5cad", accent2:"#0a4d8c", sub:"Secure payment", word:null,
+      svg:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 9.8h19M6 15.2h4.5"/>'}
+  };
+  window.GH.payMeta = function(g){ return window.GH.PAY_LOGOS[(g && g.id) || ""] || window.GH.PAY_LOGOS.generic; };
+  window.GH.payLogo = function(g){
+    var meta = window.GH.payMeta(g);
+    var word = meta.word || ('<span class="pay-word">' + window.GH.esc((g && g.name) || "Payment") + '</span>');
+    return '<span class="pay-logo" data-pay="' + window.GH.esc((g && g.id) || "generic") + '" style="--pa:' + meta.accent + ';--pa2:' + meta.accent2 + '">'
+      + '<span class="pay-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + meta.svg + '</svg></span>'
+      + '<span class="pay-text">' + word + '<span class="pay-sub">' + meta.sub + '</span></span></span>';
+  };
   /* Split a site name into {first, rest} on the first space for the two-tone logo:
      first word renders in the normal logo colour, the rest in the accent span.
      A single-word name renders plain. */
