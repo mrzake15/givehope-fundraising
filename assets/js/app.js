@@ -229,6 +229,19 @@
       + '</div></article>';
   };
   document.addEventListener("DOMContentLoaded", function(){
+    /* Start fundraising requires login: logged-out visitors go to the login
+       page first and are sent back here after signing in. */
+    var page = location.pathname.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "");
+    if(page === "start-fundraising" && !window.GH.state.session){
+      location.replace("login?next=" + encodeURIComponent("start-fundraising" + location.search));
+      return;
+    }
+    document.addEventListener("click", function(e){
+      var link = e.target.closest ? e.target.closest('a[href^="start-fundraising"]') : null;
+      if(!link || window.GH.state.session) return;
+      e.preventDefault();
+      location.href = "login?next=" + encodeURIComponent(link.getAttribute("href"));
+    });
     var h = document.getElementById("gh-header"), f = document.getElementById("gh-footer");
     if(h) h.innerHTML = header();
     if(f) f.innerHTML = footer();
