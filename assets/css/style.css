@@ -425,15 +425,15 @@ a.btn, a.btn:visited, .btn{color:#fff}
 
 /* === Payment methods: logo lockups + animations (donate + admin preview) === */
 .gw-grid{display:grid;gap:12px}
-.gw-card{--pa:var(--brand);--pa2:var(--brand-dark);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:68px;border:1.5px solid var(--line-strong);border-radius:16px;padding:13px 16px;cursor:pointer;background:var(--surface);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;animation:gw-in .55s cubic-bezier(.22,.8,.32,1) both;animation-delay:calc(var(--i,0)*90ms)}
+.gw-card{--pa:var(--brand);--pa2:var(--brand-dark);position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:4px;min-height:68px;border:1.5px solid var(--line-strong);border-radius:16px;padding:13px 16px;cursor:pointer;background:var(--surface);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;animation:gw-in .55s cubic-bezier(.22,.8,.32,1) both;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes gw-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .gw-card:hover{transform:translateY(-2px);border-color:var(--pa);box-shadow:0 12px 26px rgba(16,42,67,.13)}
-.gw-card:has(input:checked){border-color:var(--pa);background:var(--brand-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--pa) 20%,transparent),0 10px 24px rgba(16,42,67,.10)}
+.gw-card:has(input:checked),.gw-card.selected{border-color:var(--pa);background:var(--brand-soft);box-shadow:0 0 0 2px var(--pa),0 10px 24px rgba(16,42,67,.10)}
 .gw-card:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:2px}
 .gw-card>input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .gw-main{min-width:0}
 .pay-logo{display:flex;align-items:center;gap:13px;min-width:0}
-.pay-tile{position:relative;overflow:hidden;flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pa),var(--pa2,var(--pa)));box-shadow:0 6px 16px color-mix(in srgb,var(--pa) 38%,transparent)}
+.pay-tile{position:relative;overflow:hidden;flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pa),var(--pa2,var(--pa)));box-shadow:0 6px 16px rgba(16,42,67,.18);box-shadow:0 6px 16px color-mix(in srgb,var(--pa) 38%,transparent)}
 .pay-tile svg{width:27px;height:27px}
 .pay-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.5) 50%,transparent 72%);transform:translateX(-135%);transition:transform .65s ease;pointer-events:none}
 .gw-card:hover .pay-tile::after,.gw-admin:hover .pay-tile::after{transform:translateX(135%)}
@@ -444,15 +444,11 @@ a.btn, a.btn:visited, .btn{color:#fff}
 .pay-pp-b{color:#0070e0;font-style:italic}
 .pay-bank{color:var(--ink)}
 .pay-sub{display:block;color:var(--muted);font-size:.86rem;font-weight:600;margin-top:2px}
-.gw-check{width:27px;height:27px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;color:#fff;background:var(--surface);transition:background .25s ease,border-color .25s ease}
-.gw-check svg{width:14px;height:14px;opacity:0;transform:scale(.35) rotate(-14deg);transition:opacity .25s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
-.gw-card:has(input:checked) .gw-check{background:var(--pa);border-color:var(--pa);animation:gw-pop .38s cubic-bezier(.34,1.56,.64,1)}
-.gw-card:has(input:checked) .gw-check svg{opacity:1;transform:scale(1) rotate(0)}
-@keyframes gw-pop{0%{transform:scale(.65)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
+.gw-card:has(input:checked) .gw-card:has(input:checked) @keyframes gw-pop{0%{transform:scale(.65)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
 .gw-expand{grid-column:1/-1;display:block;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease,margin .35s ease}
-.gw-card:has(input:checked) .gw-expand{max-height:180px;opacity:1;margin-top:6px}
+.gw-card:has(input:checked) .gw-expand,.gw-card.selected .gw-expand{max-height:180px;opacity:1;margin-top:6px}
 .gw-inst{display:block}
 .gw-detail{display:block;margin-top:8px;padding:10px 13px;border-radius:10px;background:var(--surface);border:1px dashed var(--line-strong);font-weight:700;color:var(--brand-dark);letter-spacing:.01em;overflow-wrap:break-word}
 .gw-admin-head{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-@media(max-width:560px){.gw-card{padding:12px 14px;min-height:64px;border-radius:14px}.pay-tile{width:43px;height:43px;border-radius:12px}.pay-tile svg{width:24px;height:24px}.pay-word{font-size:1.08rem}.pay-sub{font-size:.8rem}.gw-check{width:25px;height:25px}}
-@media (prefers-reduced-motion:reduce){.gw-card{animation:none;transition:none}.gw-card:hover{transform:none}.pay-tile::after{display:none}.gw-check,.gw-check svg,.gw-expand{transition:none}.gw-card:has(input:checked) .gw-check{animation:none}}
+@media(max-width:560px){.gw-card{padding:12px 14px;min-height:64px;border-radius:14px}.pay-tile{width:43px;height:43px;border-radius:12px}.pay-tile svg{width:24px;height:24px}.pay-word{font-size:1.08rem}.pay-sub{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.gw-card{animation:none;transition:none}.gw-card:hover{transform:none}.pay-tile::after{display:none}.gw-expand{transition:none}}
