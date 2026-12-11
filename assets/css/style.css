@@ -15,29 +15,43 @@ a:hover{text-decoration:underline}
 .btn.ghost{background:var(--surface);color:var(--brand);border:2px solid var(--brand)}
 .btn.green{background:var(--success)}.btn.small{padding:11px 18px;font-size:.9rem}
 .btn.block{width:100%}
-/* header */
-header.site{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:50}
-.header-in{display:flex;align-items:center;gap:18px;padding:12px 20px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
-.logo{font-size:1.7rem;font-weight:800;color:var(--brand);letter-spacing:-.5px}
+/* header — professional navbar: logo | nav | search pill | auth actions.
+   (No "Start fundraising" CTA in the navbar by owner request; it lives in
+   the hero, footer and page CTAs.) */
+header.site{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 1px 12px rgba(16,42,67,.06);z-index:50}
+.header-in{display:flex;align-items:center;gap:22px;padding:10px 20px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.logo{font-size:1.65rem;font-weight:800;color:var(--brand);letter-spacing:-.5px;line-height:1}
+.logo:hover{text-decoration:none}
 .logo span{color:var(--ink)}
-nav.main{display:flex;gap:18px;flex-wrap:wrap}
-nav.main a{color:var(--ink);font-weight:600;font-size:.95rem;padding:10px 0}
-.header-search{flex:1;min-width:180px;display:flex}
-.header-search input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line-strong);border-radius:999px 0 0 999px;font-size:1rem}
-.header-search button{border-radius:0 999px 999px 0;border:0;background:var(--brand);color:#fff;padding:0 18px;cursor:pointer;font-weight:700;min-height:44px}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav.main a{position:relative;color:var(--ink);font-weight:600;font-size:.95rem;padding:10px 9px;border-radius:8px}
+nav.main a::after{content:"";position:absolute;left:9px;right:9px;bottom:4px;height:3px;border-radius:3px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+nav.main a:hover{color:var(--brand-dark);text-decoration:none}
+nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+nav.main a.on{color:var(--brand-dark)}
+.header-search{flex:1;min-width:180px;max-width:340px;margin-left:auto;display:flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:3px 3px 3px 14px;background:var(--soft);transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.header-search:focus-within{border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 3px var(--focus-ring)}
+.h-search-ic{color:var(--muted);flex:none}
+.header-search input{flex:1;min-width:0;border:0;background:transparent;padding:8px 6px;font-size:1rem;font-family:inherit;color:var(--ink)}
+.header-search input:focus{outline:none;box-shadow:none}
+.header-search button{border-radius:999px;border:0;background:var(--brand);color:#fff;padding:0 16px;cursor:pointer;font-weight:700;min-height:38px;font-family:inherit}
+.header-search button:hover{background:var(--brand-dark)}
 /* header structure wrappers: on desktop .h-brand is display:contents so the logo
-   and auth links join the .header-in flex row directly (order rules below keep the
-   exact single-row order: logo, nav, search, auth, CTA); on mobile .h-brand
-   becomes the brand row of the stacked grid (see the max-width:900px block). */
+   and auth actions join the .header-in flex row directly (order rules below:
+   logo, nav, search, auth); on mobile .h-brand becomes the brand row. */
 .h-brand{display:contents}
-.h-auth{display:flex;gap:14px;align-items:center}
-.h-auth a{font-weight:600;color:var(--ink);padding:10px 0;white-space:nowrap}
-.h-cta{display:flex;align-items:center}
+.h-auth{display:flex;gap:10px;align-items:center}
+.h-auth .h-login{font-weight:700;color:var(--ink);padding:10px 14px;border-radius:999px;white-space:nowrap}
+.h-auth .h-login:hover{color:var(--brand-dark);background:var(--brand-soft);text-decoration:none}
+.h-auth .h-signup{white-space:nowrap}
+.h-auth .h-mypages{font-weight:700;color:var(--ink);padding:10px 6px;white-space:nowrap}
+.h-auth .h-mypages:hover{color:var(--brand-dark);text-decoration:none}
+.h-user{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);white-space:nowrap}
+.h-avatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:.95rem;flex:none}
 .header-in .logo{order:1}
 .header-in nav.main{order:2}
 .header-in .header-search{order:3}
 .header-in .h-auth{order:4}
-.header-in .h-cta{order:5}
 /* hero */
 .hero{background:linear-gradient(120deg,var(--brand-deep),var(--brand-dark));color:#fff;padding:64px 0}
 .hero h1{font-size:2.6rem;line-height:1.15;max-width:640px}
@@ -138,25 +152,27 @@ footer.site li a{display:inline-block;padding:7px 0}
 /* ---- responsive fixes (audit) ---- */
 @media(max-width:1200px){nav.main{gap:12px}.header-search{min-width:150px}.logo{font-size:1.55rem}}
 @media(max-width:900px){
-  [id]{scroll-margin-top:230px}
-  /* ---- mobile header: clean stacked rows, 12px side padding, 8px gaps ----
-     Row 1 brand (logo left, auth links right) / Row 2 full-width CTA /
-     Row 3 joined search / Row 4 scrollable nav with a right-edge fade.
-     Estimated height: 6 + 44 (brand) + 8 + 48 (CTA) + 8 + 49 (search)
-     + 8 + 46 (nav) = ~217px; scroll-margin-top above clears it. */
-  .header-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "cta" "search" "nav";gap:8px;padding:6px 12px 0}
+  [id]{scroll-margin-top:178px}
+  /* ---- mobile header: brand row (logo + auth) / full-width search /
+     scrollable nav with right-edge fade. No CTA row (removed by owner).
+     Estimated height: 6 + 44 (brand) + 8 + 48 (search) + 8 + 46 (nav)
+     = ~160px; scroll-margin-top above clears it. ---- */
+  .header-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "search" "nav";gap:8px;padding:8px 12px 0}
   .h-brand{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-area:brand;min-width:0}
   .header-in .logo{font-size:1.45rem}
-  .h-auth{gap:16px}
-  .h-cta{grid-area:cta}
-  .h-cta .cta-start{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;font-size:1rem}
-  .header-in .header-search{grid-area:search;min-width:0;width:100%}
-  .header-search input{min-height:48px}
-  .header-search button{min-height:48px}
-  .header-in nav.main{grid-area:nav;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  .h-auth{gap:6px}
+  .h-auth .h-login{padding:11px 10px;min-height:44px;display:inline-flex;align-items:center}
+  .h-auth .h-signup{min-height:44px;display:inline-flex;align-items:center;padding:11px 16px}
+  .h-auth .h-mypages{padding:11px 4px;min-height:44px;display:inline-flex;align-items:center}
+  .h-uname{display:none}
+  .header-in .header-search{grid-area:search;min-width:0;width:100%;max-width:none;margin-left:0;padding-left:14px}
+  .header-search input{min-height:44px}
+  .header-search button{min-height:44px;padding:0 18px}
+  .header-in nav.main{grid-area:nav;flex-wrap:nowrap;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
   nav.main::-webkit-scrollbar{display:none}
-  .header-in nav.main a{white-space:nowrap;padding:11px 10px}
-  .header-in nav.main a:first-child{padding-left:0}
+  .header-in nav.main a{white-space:nowrap;padding:12px 10px;min-height:46px;display:inline-flex;align-items:center}
+  .header-in nav.main a:first-child{padding-left:2px}
+  .header-in nav.main a:first-child::after{left:2px}
   .sidebar{display:block;padding:18px 16px}
   .sidebar #side{display:flex;flex-wrap:wrap;gap:6px}
   .sidebar #side a{margin:0}
@@ -183,7 +199,7 @@ footer.site li a{display:inline-block;padding:7px 0}
 }
 /* ---- color system states (design tokens) ---- */
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.header-search input:focus,.toolbar input:focus,.toolbar select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--focus-ring);outline:none}
+.toolbar input:focus,.toolbar select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--focus-ring);outline:none}
 .btn.ghost:hover{background:var(--brand-soft)}
 .btn.green:hover{background:var(--success-dark)}
 button[data-del],button[data-rej],button[data-cdel]{background:var(--danger);color:#fff}
@@ -360,3 +376,23 @@ a.btn, a.btn:visited, .btn{color:#fff}
   .admin-topbar{top:8px;align-items:flex-start;flex-direction:column}
   .admin-top-actions{width:100%;justify-content:space-between}
 }
+
+/* ---- login page (professional centered card) ---- */
+.login-wrap{background:linear-gradient(180deg,var(--brand-soft) 0,var(--bg) 320px)}
+.login-card{max-width:440px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px 34px 30px;box-shadow:0 18px 48px rgba(16,42,67,.13)}
+.login-brand{text-align:center;margin-bottom:6px}
+.login-brand .logo{font-size:1.9rem}
+.login-card h1{font-size:1.55rem;text-align:center;margin:10px 0 4px;letter-spacing:-.3px}
+.login-sub{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.login-card .field label{font-size:.9rem}
+.login-card .field input{padding:13px 14px;border-radius:12px;font-size:1rem;background:var(--surface)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:48px!important}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;border-radius:10px;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+.pw-toggle:hover{color:var(--brand-dark);background:var(--brand-soft)}
+.login-btn{min-height:52px;font-size:1.05rem;margin-top:4px}
+.login-alt{text-align:center;margin-top:18px;color:var(--muted);font-size:.95rem}
+.login-alt a{font-weight:700}
+.login-trust{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.login-trust svg{color:var(--success);flex:none}
+@media(max-width:560px){.login-card{padding:28px 20px 24px;border-radius:16px}}
