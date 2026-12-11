@@ -64,7 +64,11 @@ window.GH_SEED = {
     {id:"w2", email:"sara@example.com", campaignId:"c3", amount:1200, status:"approved", date:"2026-11-28"}
   ],
   bookings: [], comments: [], inquiries: [], subscribers: ["reader@example.com"],
-  brands: ["GlobalAid", "HopeWorks", "BrightFuture", "CareBridge", "UnityHealth", "EduReach"],
+  brands: [
+    {name:"GlobalAid", icon:"globe"}, {name:"HopeWorks", icon:"heart"},
+    {name:"BrightFuture", icon:"sun"}, {name:"CareBridge", icon:"bridge"},
+    {name:"UnityHealth", icon:"health"}, {name:"EduReach", icon:"book"}
+  ],
   gateways: [
     {id:"stripe", name:"Stripe (Card)", enabled:true, detailLabel:"Stripe publishable key", detail:"", instructions:"Pay securely by debit or credit card through Stripe."},
     {id:"paypal", name:"PayPal", enabled:true, detailLabel:"PayPal client ID", detail:"", instructions:"Pay with your PayPal balance or a linked card."},

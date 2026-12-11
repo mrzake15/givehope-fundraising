@@ -52,6 +52,18 @@
              drop anything else a previously saved state may contain. */
           s.gateways = s.gateways.filter(function(g){ return ["stripe","paypal","bank"].indexOf(g.id) >= 0; });
           if(!s.gateways.length) s.gateways = seed.gateways;
+          /* Brands used to be plain name strings; migrate to {name, icon}
+             lockups so returning visitors and admin-added brands keep working. */
+          var brandIcons = {globalaid:"globe", hopeworks:"heart", brightfuture:"sun",
+            carebridge:"bridge", unityhealth:"health", edureach:"book"};
+          var iconCycle = ["globe","heart","sun","bridge","health","book","leaf","star","droplet","people"];
+          s.brands = (s.brands || []).map(function(b, ix){
+            if(typeof b === "string")
+              return {name:b, icon: brandIcons[b.toLowerCase().replace(/[^a-z]/g,"")] || iconCycle[ix % iconCycle.length]};
+            if(b && b.name && !b.icon)
+              b.icon = brandIcons[String(b.name).toLowerCase().replace(/[^a-z]/g,"")] || iconCycle[ix % iconCycle.length];
+            return b;
+          }).filter(function(b){ return b && b.name; });
           return s;
         }
       }
@@ -85,6 +97,30 @@
     }
   };
   window.GH.applyTheme();
+
+  /* Original generic brand-logo marks (inline SVG, stroke style) + muted
+     accent hues. Used by the homepage "Trusted by global brands" marquee
+     and the admin Brands preview. No real companies' logos. */
+  window.GH.BRAND_ICONS = {
+    globe:  {label:"Globe",        accent:"#2f6db3", svg:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5S9.4 5.8 12 3.5Z"/>'},
+    heart:  {label:"Heart",        accent:"#c14b5a", svg:'<path d="M12 20s-7.5-4.6-9.3-9C1.4 7.7 3.4 4.5 6.7 4.5c2 0 3.9 1.1 5.3 3 1.4-1.9 3.3-3 5.3-3 3.3 0 5.3 3.2 4 6.5C19.5 15.4 12 20 12 20Z"/>'},
+    sun:    {label:"Sun",          accent:"#c47b12", svg:'<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8"/>'},
+    bridge: {label:"Bridge",       accent:"#0e7c86", svg:'<path d="M2.5 17.5h19M4 17.5v-3.2M20 17.5v-3.2M4 14.3c2.7-4.4 5.3-6.6 8-6.6s5.3 2.2 8 6.6M8.5 17.5v-4.6M12 17.5V9.6M15.5 17.5v-4.6M2.5 20.5h19"/>'},
+    health: {label:"Health cross", accent:"#14714c", svg:'<path d="M12 3.2 5 5.6v5.2c0 4.6 3 7.9 7 9.9 4-2 7-5.3 7-9.9V5.6L12 3.2Z"/><path d="M12 8v6M9 11h6"/>'},
+    book:   {label:"Open book",    accent:"#5b5ea6", svg:'<path d="M12 6.2C10 4.6 7.2 4 4 4.2v13.6c3.2-.2 6 .4 8 2 2-1.6 4.8-2.2 8-2V4.2c-3.2-.2-6 .4-8 2Z"/><path d="M12 6.2v13.6"/>'},
+    leaf:   {label:"Leaf",         accent:"#4d7c0f", svg:'<path d="M5 19C5 11 10 5.5 19.5 4.5c-.7 9.8-5.4 14.8-12.5 14.8"/><path d="M5 19c1.8-4.6 4.8-8.3 9-11"/>'},
+    star:   {label:"Star",         accent:"#b98a1c", svg:'<path d="m12 3.4 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8L12 3.4Z"/>'},
+    droplet:{label:"Droplet",      accent:"#1d7fa8", svg:'<path d="M12 3.4s6.2 6.7 6.2 11a6.2 6.2 0 1 1-12.4 0c0-4.3 6.2-11 6.2-11Z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2 3.2"/>'},
+    people: {label:"People",       accent:"#8a5a44", svg:'<circle cx="9" cy="8.2" r="3.2"/><path d="M3.6 19.4c.7-3 2.8-4.6 5.4-4.6s4.7 1.6 5.4 4.6"/><circle cx="16.8" cy="9.2" r="2.6"/><path d="M16.4 14.9c2.1.2 3.7 1.7 4.2 4.1"/>'}
+  };
+  window.GH.brandLogo = function(b){
+    var name = (b && b.name) || String(b || "");
+    var icon = window.GH.BRAND_ICONS[(b && b.icon) || ""] || window.GH.BRAND_ICONS.star;
+    var key = (b && b.icon && window.GH.BRAND_ICONS[b.icon]) ? b.icon : "star";
+    return '<span class="brand-logo" data-icon="' + key + '" style="--ba:' + icon.accent + '">'
+      + '<span class="brand-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon.svg + '</svg></span>'
+      + '<span class="brand-name">' + window.GH.esc(name) + '</span></span>';
+  };
   /* Split a site name into {first, rest} on the first space for the two-tone logo:
      first word renders in the normal logo colour, the rest in the accent span.
      A single-word name renders plain. */
