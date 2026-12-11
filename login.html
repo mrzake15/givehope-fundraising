@@ -71,7 +71,9 @@ GH.init = function(){
     if(!u){ document.getElementById("l-msg").innerHTML = '<div class="alert err">Email or password not recognised. Please try again.</div>'; return; }
     if(u.status !== "active"){ document.getElementById("l-msg").innerHTML = '<div class="alert err">This account is currently deactivated.</div>'; return; }
     GH.state.session = u.email; GH.save();
-    location.href = u.role === "admin" ? ("gh-" + "admin") : "my-pages";
+    if(u.role === "admin"){ location.href = "gh-" + "admin"; return; }
+    var next = GH.param("next") || "";
+    location.href = /^start-fundraising(\?type=[a-z-]+)?$/.test(next) ? next : "my-pages";
   });
 };
 </script>
